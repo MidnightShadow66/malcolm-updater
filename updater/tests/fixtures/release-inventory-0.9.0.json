@@ -1,0 +1,201 @@
+{
+ "idle": [
+  {
+   "version": "26.10.0",
+   "profile": "malcolm",
+   "state": "INTERRUPTED",
+   "ready": false,
+   "review": true,
+   "configuration": true,
+   "runtime_check": {
+    "phase": "VERIFIED",
+    "healthy": 9,
+    "total": 9,
+    "acceptance": "ok"
+   },
+   "recovery": false,
+   "recovery_check": {
+    "phase": "VERIFIED",
+    "healthy": 9,
+    "total": 9,
+    "acceptance": "ok"
+   },
+   "done": 5,
+   "total": 9,
+   "archive_bytes": null,
+   "rate": null,
+   "compression": {},
+   "elapsed": 60,
+   "free": 123,
+   "error": "",
+   "verified": false,
+   "runtime": {
+    "phase": "VERIFYING SERVICES",
+    "healthy": 3,
+    "total": 9,
+    "elapsed_seconds": 40,
+    "timeout_seconds": 900,
+    "probes": [
+     1
+    ],
+    "services": [
+     2
+    ]
+   },
+   "retry": true
+  },
+  {
+   "version": "26.10.0",
+   "profile": "hedgehog",
+   "state": "INTERRUPTED",
+   "ready": false,
+   "review": false,
+   "configuration": false,
+   "runtime_check": {},
+   "recovery": false,
+   "recovery_check": {},
+   "done": null,
+   "total": null,
+   "archive_bytes": null,
+   "rate": null,
+   "compression": {},
+   "elapsed": 50,
+   "free": 123,
+   "error": "",
+   "verified": false,
+   "runtime": {},
+   "retry": false
+  },
+  {
+   "version": "26.09.0",
+   "profile": "malcolm",
+   "state": "INSTALLED",
+   "ready": false,
+   "review": true,
+   "configuration": true,
+   "runtime_check": {},
+   "recovery": true,
+   "recovery_check": {},
+   "done": null,
+   "total": null,
+   "archive_bytes": null,
+   "rate": null,
+   "compression": {},
+   "elapsed": 1,
+   "free": 123,
+   "error": "",
+   "verified": true,
+   "runtime": {
+    "phase": "STARTUP TIMEOUT"
+   },
+   "retry": false
+  },
+  {
+   "version": "26.08.0",
+   "profile": "malcolm",
+   "state": "NOT VERIFIED",
+   "ready": false
+  }
+ ],
+ "active": [
+  {
+   "version": "26.10.0",
+   "profile": "malcolm",
+   "state": "VERIFYING SERVICES",
+   "ready": false,
+   "review": true,
+   "configuration": true,
+   "runtime_check": {
+    "phase": "VERIFIED",
+    "healthy": 9,
+    "total": 9,
+    "acceptance": "ok"
+   },
+   "recovery": false,
+   "recovery_check": {
+    "phase": "VERIFIED",
+    "healthy": 9,
+    "total": 9,
+    "acceptance": "ok"
+   },
+   "done": 5,
+   "total": 9,
+   "archive_bytes": null,
+   "rate": null,
+   "compression": {},
+   "elapsed": 900.0,
+   "free": 123,
+   "error": "",
+   "verified": false,
+   "runtime": {
+    "phase": "VERIFYING SERVICES",
+    "healthy": 3,
+    "total": 9,
+    "elapsed_seconds": 40,
+    "timeout_seconds": 900,
+    "probes": [
+     1
+    ],
+    "services": [
+     2
+    ]
+   },
+   "retry": true
+  },
+  {
+   "version": "26.10.0",
+   "profile": "hedgehog",
+   "state": "COMPRESSING",
+   "ready": false,
+   "review": false,
+   "configuration": false,
+   "runtime_check": {},
+   "recovery": false,
+   "recovery_check": {},
+   "done": null,
+   "total": null,
+   "archive_bytes": 5,
+   "rate": 7,
+   "compression": {
+    "compression": "xz",
+    "input_bytes": 10
+   },
+   "elapsed": 900.0,
+   "free": 123,
+   "error": "",
+   "verified": false,
+   "runtime": {},
+   "retry": false
+  },
+  {
+   "version": "26.09.0",
+   "profile": "malcolm",
+   "state": "INSTALLED",
+   "ready": false,
+   "review": true,
+   "configuration": true,
+   "runtime_check": {},
+   "recovery": true,
+   "recovery_check": {},
+   "done": null,
+   "total": null,
+   "archive_bytes": null,
+   "rate": null,
+   "compression": {},
+   "elapsed": 1,
+   "free": 123,
+   "error": "",
+   "verified": true,
+   "runtime": {
+    "phase": "STARTUP TIMEOUT"
+   },
+   "retry": false
+  },
+  {
+   "version": "26.08.0",
+   "profile": "malcolm",
+   "state": "NOT VERIFIED",
+   "ready": false
+  }
+ ]
+}

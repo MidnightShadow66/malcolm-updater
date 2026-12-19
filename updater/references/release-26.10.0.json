@@ -1,0 +1,90 @@
+{
+  "tag_name": "v26.10.0",
+  "assets": [
+    {
+      "name": "hedgehog_20261028_141912_a9ab047f3_images.arm64.tar.xz.01",
+      "size": 2000000000,
+      "digest": "sha256:41fcc31724b117abdca4ace14d3e9ddd5fdb5664232f105be37761eb09fbf910"
+    },
+    {
+      "name": "hedgehog_20261028_141912_a9ab047f3_images.arm64.tar.xz.02",
+      "size": 382138524,
+      "digest": "sha256:a37d41a2fa9fa1cb03e3f57c389dd2422fed2baecb2c56c79327807a95d28b6c"
+    },
+    {
+      "name": "hedgehog_20261028_141912_a9ab047f3_images.arm64.tar.xz.sha",
+      "size": 121,
+      "digest": "sha256:7f66efe5c4d6ee200bef8bfec574ceb0d52a262a9cfb2edbf8b5511cb044b7e1"
+    },
+    {
+      "name": "hedgehog_20261028_141912_a9ab047f3_images.tar.xz.01",
+      "size": 2000000000,
+      "digest": "sha256:c2c723c73ceb58dcd37e70d7dad7b9a779719d07dcb98d9dc7c7603aa23fb806"
+    },
+    {
+      "name": "hedgehog_20261028_141912_a9ab047f3_images.tar.xz.02",
+      "size": 62526996,
+      "digest": "sha256:84283081fd22053d00da01cf125dcbbccd945241017ca1d2a56016e5e219d5bb"
+    },
+    {
+      "name": "hedgehog_20261028_141912_a9ab047f3_images.tar.xz.sha",
+      "size": 115,
+      "digest": "sha256:abd6e59f7ee7b3b8c48f0376d06c3ab5c30d4ec896a6ebdbc634ee00b95f1b26"
+    },
+    {
+      "name": "malcolm-26.10.0-docker_install.zip",
+      "size": 521802,
+      "digest": "sha256:6eed0c78924658ebc430c19511166dde9a853e23f4730c80500b87f64941cc25"
+    },
+    {
+      "name": "malcolm_20261029_100540_5df772b38_images.tar.xz.01",
+      "size": 2000000000,
+      "digest": "sha256:f05e19df1d8d148e95e8f05874d17003ef84f3f568646399ac4e670a88a697f1"
+    },
+    {
+      "name": "malcolm_20261029_100540_5df772b38_images.tar.xz.02",
+      "size": 2000000000,
+      "digest": "sha256:f1d33545866d8321060a5ab7c2054196dfd3db91be448c939b1581d0e77c3332"
+    },
+    {
+      "name": "malcolm_20261029_100540_5df772b38_images.tar.xz.03",
+      "size": 2000000000,
+      "digest": "sha256:c69a7967c2cd79f71d7f69331607c2fccb8f64489ba653eb937428a99ab0dd61"
+    },
+    {
+      "name": "malcolm_20261029_100540_5df772b38_images.tar.xz.04",
+      "size": 408377024,
+      "digest": "sha256:c89315812fd77d08acc7d7d0190323042d1c42f67a3cfef08227033f65e55567"
+    },
+    {
+      "name": "malcolm_20261029_100540_5df772b38_images.tar.xz.sha",
+      "size": 114,
+      "digest": "sha256:b01e3b6401edc12bb25af0126b314229aa06409933c4caeca79c051cfe87216e"
+    },
+    {
+      "name": "malcolm_20261029_160540_5df772b38_images.arm64.tar.xz.01",
+      "size": 2000000000,
+      "digest": "sha256:60588ccfc6b29f966937337e3be8562dae8c6a322c20bdee31378470bd0395a1"
+    },
+    {
+      "name": "malcolm_20261029_160540_5df772b38_images.arm64.tar.xz.02",
+      "size": 2000000000,
+      "digest": "sha256:fbe14c31c35782f7de2d8d3305721c679a3f2788c65af3e7246128359a1ba6af"
+    },
+    {
+      "name": "malcolm_20261029_160540_5df772b38_images.arm64.tar.xz.03",
+      "size": 2000000000,
+      "digest": "sha256:2ce645782ee768836336ceb010041a0320e7afaf1b7198eb4fa54bdf3ea76a45"
+    },
+    {
+      "name": "malcolm_20261029_160540_5df772b38_images.arm64.tar.xz.04",
+      "size": 943814548,
+      "digest": "sha256:bc2802f5fb597a841b0e98525f7c84d4bddd3dd9eb6e6e103941269c5caeda30"
+    },
+    {
+      "name": "malcolm_20261029_160540_5df772b38_images.arm64.tar.xz.sha",
+      "size": 120,
+      "digest": "sha256:9cf66b26c2dcabaa202c8b5af0a990348ea65c61243203aaba5260f8f2f128a5"
+    }
+  ]
+}

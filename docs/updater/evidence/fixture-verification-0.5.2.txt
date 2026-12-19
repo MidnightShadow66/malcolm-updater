@@ -1,0 +1,7 @@
+v26.06.1: 39 recorded fixture files verified
+v26.07.0: 39 recorded fixture files verified
+v26.08.0: 39 recorded fixture files verified
+v26.09.0: 40 recorded fixture files verified
+v26.10.0: 40 recorded fixture files verified
+Total fixture files: 197
+Verified 26.10.0 official asset; relevant files identical to source fixtures: 38

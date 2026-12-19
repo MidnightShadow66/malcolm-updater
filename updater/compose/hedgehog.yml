@@ -1,0 +1,23 @@
+services:
+  updater:
+    container_name: malcolm-updater-1
+    image: ${UPDATER_IMAGE:-malcolm-updater:0.9.0-local}
+    # The installation user (PUID:PGID), so the download state keeps the sensor's ownership.
+    user: "${UPDATER_UID:-1000}:${UPDATER_GID:-1000}"
+    env_file:
+      - ${UPDATER_CONFIG_DIR:-../config}/updater-client.env
+      - ${UPDATER_CONFIG_DIR:-../config}/process.env
+    volumes:
+      - /var/lib/malcolm-updater/client/tls:/tls:ro
+      - /var/lib/malcolm-updater/client/state:/data:rw
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 16
+    logging:
+      driver: local
+      options:
+        max-size: "20m"
+        max-file: "5"
+    restart: unless-stopped

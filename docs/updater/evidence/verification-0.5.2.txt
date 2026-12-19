@@ -1,0 +1,365 @@
+All done! ✨ 🍰 ✨
+61 files would be left unchanged.
+test_catalog_cache_and_resolve (test_0410.GithubCache.test_catalog_cache_and_resolve) ... ok
+test_first_rate_limit (test_0410.GithubCache.test_first_rate_limit) ... ok
+test_last_allowed_request (test_0410.GithubCache.test_last_allowed_request) ... ok
+test_metadata_cache (test_0410.GithubCache.test_metadata_cache) ... ok
+test_offline_no_network (test_0410.GithubCache.test_offline_no_network) ... ok
+test_other_403_not_rate_limit (test_0410.GithubCache.test_other_403_not_rate_limit) ... ok
+test_pagination_atomic (test_0410.GithubCache.test_pagination_atomic) ... ok
+test_rate_limit_stale_and_backoff (test_0410.GithubCache.test_rate_limit_stale_and_backoff) ... ok
+test_root_owned_cache_repaired (test_0411.CachePermissions.test_root_owned_cache_repaired) ... skipped 'root cache ownership repair requires root privileges'
+test_symlink_refused (test_0411.CachePermissions.test_symlink_refused) ... ok
+test_independent_insertions (test_0412.ComposePortTests.test_independent_insertions) ... ok
+test_preflight_preserves_conflict_report (test_0412.ComposePortTests.test_preflight_preserves_conflict_report) ... ok
+test_preflight_validates_staged_zip_and_keeps_live_unchanged (test_0412.ComposePortTests.test_preflight_validates_staged_zip_and_keeps_live_unchanged) ... Semantic Compose merge verified: docker-compose.yml
+Source checksums valid for 2 used files.
+Source checksums valid for 2 used files.
+Semantic Compose merge verified: docker-compose.yml
+Pre-installation Compose merge check passed.
+ok
+test_real_port_conflict (test_0412.ComposePortTests.test_real_port_conflict) ... ok
+test_updater_env_report (test_0412.ComposePortTests.test_updater_env_report) ... ok
+test_no_raw_input_api (test_0413.DecisionTests.test_no_raw_input_api) ... ok
+test_pending_decision_survives_polling (test_0413.DecisionTests.test_pending_decision_survives_polling) ... Malcolm configuration variable comparison — 2026-12-03T11:23:52.246649
+
+Old: /tmp/tmpobqcpbuw/old
+New: /tmp/tmpobqcpbuw/new
+
+Added (0):
+
+Removed (0):
+
+Moved (0):
+
+Updater-owned variables (excluded from upstream comparison; 1):
+  = TLS_KEY [config/updater-host.env]
+
+Existing variable values are deliberately omitted.
+
+Report saved as /tmp/tmpobqcpbuw/report
+Operator decision required: Select sensors
+ok
+test_symlink_question_rejected (test_0413.DecisionTests.test_symlink_question_rejected) ... ok
+test_validate_only_structured_answers (test_0413.DecisionTests.test_validate_only_structured_answers) ... ok
+test_only_updater_files_repaired (test_0413.PermissionTests.test_only_updater_files_repaired) ... skipped 'ownership test requires root'
+test_symlink_rejected (test_0413.PermissionTests.test_symlink_rejected) ... skipped 'ownership test requires root'
+test_budget (test_0413.RuntimeTests.test_budget) ... ok
+test_correct_runtime (test_0413.RuntimeTests.test_correct_runtime) ... ok
+test_missing_and_duplicate (test_0413.RuntimeTests.test_missing_and_duplicate) ... ok
+test_no_healthcheck (test_0413.RuntimeTests.test_no_healthcheck) ... ok
+test_profile_and_replicas (test_0413.RuntimeTests.test_profile_and_replicas) ... ok
+test_quiet_start (test_0413.RuntimeTests.test_quiet_start) ... ok
+test_report_and_health_progress (test_0413.RuntimeTests.test_report_and_health_progress) ... VERIFYING SERVICES (0/1)
+RUNTIME VERIFIED (1/1)
+ok
+test_starting_and_stopped (test_0413.RuntimeTests.test_starting_and_stopped) ... ok
+test_target_mismatch (test_0413.RuntimeTests.test_target_mismatch) ... ok
+test_timeout_checkpoint (test_0413.RuntimeTests.test_timeout_checkpoint) ... VERIFYING SERVICES (0/1)
+ok
+test_wrong_digest_rejected (test_0413.RuntimeTests.test_wrong_digest_rejected) ... ok
+test_english_integrity_audit (test_0414.EnglishAndNames.test_english_integrity_audit) ... ok
+test_english_integrity_selection (test_0414.EnglishAndNames.test_english_integrity_selection) ... ok
+test_hedgehog_has_no_content_service (test_0414.EnglishAndNames.test_hedgehog_has_no_content_service) ... ok
+test_host_override_retains_primary_service_name (test_0414.EnglishAndNames.test_host_override_retains_primary_service_name) ... ok
+test_image_archive_tag_and_original_digests (test_0414.EnglishAndNames.test_image_archive_tag_and_original_digests) ... skipped 'requires packaged image; run again after source build'
+test_primary_name_and_tag_in_both_profiles (test_0414.EnglishAndNames.test_primary_name_and_tag_in_both_profiles) ... ok
+test_corrupted_xz_rejected (test_0415.CompressionTests.test_corrupted_xz_rejected) ... xz: /tmp/tmpi9b92t9v/archive.tar.xz: Unexpected end of input
+ok
+test_custom_resource_bounds (test_0415.CompressionTests.test_custom_resource_bounds) ... ok
+test_full_archive_integrity (test_0415.CompressionTests.test_full_archive_integrity) ... ok
+test_metrics_and_api (test_0415.CompressionTests.test_metrics_and_api) ... ok
+test_no_symlinks (test_0415.CompressionTests.test_no_symlinks) ... ok
+test_presets (test_0415.CompressionTests.test_presets) ... ok
+test_producer_failure_and_capacity_failure (test_0415.CompressionTests.test_producer_failure_and_capacity_failure) ... ok
+test_real_stream_roundtrip (test_0415.CompressionTests.test_real_stream_roundtrip) ... ok
+test_root_config_persistence (test_0415.CompressionTests.test_root_config_persistence) ... skipped 'root ownership test'
+test_validation (test_0415.CompressionTests.test_validation) ... ok
+test_xz_environment_sanitized (test_0415.CompressionTests.test_xz_environment_sanitized) ... ok
+test_legacy_plan_cannot_restore_assignments (test_0417.EnvPreservation.test_legacy_plan_cannot_restore_assignments) ... ok
+test_cross_fd_transfer_lock (test_0417.GuardTests.test_cross_fd_transfer_lock) ... ok
+test_lifecycle_project_isolation (test_0417.GuardTests.test_lifecycle_project_isolation) ... ok
+test_lifecycle_rejects_restarted_updater (test_0417.GuardTests.test_lifecycle_rejects_restarted_updater) ... ok
+test_symlink_lock_rejected (test_0417.GuardTests.test_symlink_lock_rejected) ... ok
+test_content_removed (test_0417.ManagementTests.test_content_removed) ... ok
+test_unix_socket_and_authentication (test_0417.ManagementTests.test_unix_socket_and_authentication) ... skipped 'runtime does not permit local Unix socket transport: EPERM'
+test_api_command_and_local_restart (test_0417.SemanticTests.test_api_command_and_local_restart) ... ok
+test_both_edit_same_mount_blocked (test_0417.SemanticTests.test_both_edit_same_mount_blocked) ... ok
+test_compose_post_migration_check (test_0417.SemanticTests.test_compose_post_migration_check) ... Integrity decision recorded in integrity-control.log: full.
+WARNING: corrupted or tampered update files will not be detected.
+Compression integrity verification passed.
+Docker archive layout valid: Docker archive.
+Full Docker tar validation passed.
+Reviewed Compose settings retained: PASS
+ok
+test_duplicate_key_rejected (test_0417.SemanticTests.test_duplicate_key_rejected) ... ok
+test_keyed_ports_and_mounts (test_0417.SemanticTests.test_keyed_ports_and_mounts) ... ok
+test_removed_changed_service_blocked (test_0417.SemanticTests.test_removed_changed_service_blocked) ... ok
+test_secret_values_redacted (test_0417.SemanticTests.test_secret_values_redacted) ... ok
+test_staged_validation_blocks (test_0417.SemanticTests.test_staged_validation_blocks) ... ok
+test_failed_reads_not_cached (test_0418.CacheTests.test_failed_reads_not_cached) ... ok
+test_idle_active_ttl (test_0418.CacheTests.test_idle_active_ttl) ... ok
+test_mutation_invalidates_even_on_error (test_0418.CacheTests.test_mutation_invalidates_even_on_error) ... ok
+test_targets_cached_and_input_not_cached (test_0418.CacheTests.test_targets_cached_and_input_not_cached) ... ok
+test_long_form_bindings_migrate (test_0418.MountMigrationTests.test_long_form_bindings_migrate) ... ok
+test_probe_uses_worker_group (test_0418.MountMigrationTests.test_probe_uses_worker_group) ... ok
+test_custom_nginx_mount_blocks (test_0418.ProxyTests.test_custom_nginx_mount_blocks) ... ok
+test_live_config_is_atomic_and_refuses_symlink (test_0418.ProxyTests.test_live_config_is_atomic_and_refuses_symlink) ... ok
+test_mounts_idempotent_and_preserve_local (test_0418.ProxyTests.test_mounts_idempotent_and_preserve_local) ... ok
+test_no_route_for_standalone (test_0418.ProxyTests.test_no_route_for_standalone) ... ok
+test_no_tcp_listener_in_service (test_0418.ProxyTests.test_no_tcp_listener_in_service) ... ok
+test_partial_managed_mount_blocks (test_0418.ProxyTests.test_partial_managed_mount_blocks) ... ok
+test_prepare_reads_target_image_without_live_changes (test_0418.ProxyTests.test_prepare_reads_target_image_without_live_changes) ... ok
+test_single_route_retains_auth_and_uses_unix (test_0418.ProxyTests.test_single_route_retains_auth_and_uses_unix) ... ok
+test_unknown_nginx_template_or_auth_blocks (test_0418.ProxyTests.test_unknown_nginx_template_or_auth_blocks) ... ok
+test_https_reverse_proxy_over_unix_with_both_auth_layers (test_0418.RealNginxTests.test_https_reverse_proxy_over_unix_with_both_auth_layers) ... skipped 'nginx or openssl unavailable'
+test_session_unlimited (test_046.AuthTests.test_session_unlimited) ... ok
+test_conflict_does_not_modify_live_compose (test_046.ComposeTests.test_conflict_does_not_modify_live_compose) ... ok
+test_legacy_updater_mounts_migrated_to_target (test_046.ComposeTests.test_legacy_updater_mounts_migrated_to_target) ... ok
+test_2609_both_profiles (test_046.ReleaseTests.test_2609_both_profiles) ... ok
+test_embedded_actual_2610 (test_046.ReleaseTests.test_embedded_actual_2610) ... ok
+test_incomplete_and_ambiguous_rejected (test_046.ReleaseTests.test_incomplete_and_ambiguous_rejected) ... ok
+test_join_and_integrity (test_046.ReleaseTests.test_join_and_integrity) ... ok
+test_legacy_hedgehog_alias (test_046.ReleaseTests.test_legacy_hedgehog_alias) ... ok
+test_numeric_sort (test_046.ReleaseTests.test_numeric_sort) ... ok
+test_sha_missing_rejected (test_046.ReleaseTests.test_sha_missing_rejected) ... ok
+test_active_protection (test_046.StorageTests.test_active_protection) ... ok
+test_archive_removal_preserves_backup_and_symlink (test_046.StorageTests.test_archive_removal_preserves_backup_and_symlink) ... ok
+test_cache_inventory_deduplicates_hardlinks_and_excludes_backups (test_046.StorageTests.test_cache_inventory_deduplicates_hardlinks_and_excludes_backups) ... ok
+test_missing_mount_rejected (test_046.StorageTests.test_missing_mount_rejected) ... ok
+test_runtime_preflight_blocks_before_stop (test_046.StorageTests.test_runtime_preflight_blocks_before_stop) ... ok
+test_ambiguous_not_fallback (test_047.FallbackTests.test_ambiguous_not_fallback) ... ok
+test_capacity_gate (test_047.FallbackTests.test_capacity_gate) ... ok
+test_fleet_generated_plan_and_manifest (test_047.FallbackTests.test_fleet_generated_plan_and_manifest) ... ok
+test_missing_assets_fallback_only_online (test_047.FallbackTests.test_missing_assets_fallback_only_online) ... ok
+test_registry_platform_and_digest (test_047.FallbackTests.test_registry_platform_and_digest) ... ok
+test_saved_manifest_binding (test_047.FallbackTests.test_saved_manifest_binding) ... ok
+test_wrong_registry_or_version (test_047.FallbackTests.test_wrong_registry_or_version) ... ok
+test_classic (test_048.DigestCompatibility.test_classic) ... ok
+test_index_not_manifest (test_048.DigestCompatibility.test_index_not_manifest) ... ok
+test_missing_descriptor (test_048.DigestCompatibility.test_missing_descriptor) ... ok
+test_oci_manifest (test_048.DigestCompatibility.test_oci_manifest) ... ok
+test_reported_docker_29 (test_048.DigestCompatibility.test_reported_docker_29) ... ok
+test_wrong_descriptor (test_048.DigestCompatibility.test_wrong_descriptor) ... ok
+test_wrong_platform (test_048.DigestCompatibility.test_wrong_platform) ... ok
+test_wrong_repository (test_048.DigestCompatibility.test_wrong_repository) ... ok
+test_changed (test_049.ReleaseState.test_changed) ... ok
+test_deleted (test_049.ReleaseState.test_deleted) ... ok
+test_failure (test_049.ReleaseState.test_failure) ... ok
+test_interrupted (test_049.ReleaseState.test_interrupted) ... ok
+test_legacy (test_049.ReleaseState.test_legacy) ... ok
+test_progress (test_049.ReleaseState.test_progress) ... ok
+test_ready_persistent (test_049.ReleaseState.test_ready_persistent) ... ok
+test_oversized_private_plan_is_not_written (test_051_boundaries.AuditBoundaries.test_oversized_private_plan_is_not_written) ... ok
+test_raw_env_format_is_not_silently_parsed_as_dotenv (test_051_boundaries.AuditBoundaries.test_raw_env_format_is_not_silently_parsed_as_dotenv) ... ok
+test_required_compose_env_must_be_audited (test_051_boundaries.AuditBoundaries.test_required_compose_env_must_be_audited) ... ok
+test_root_dotenv_is_part_of_unchanged_original_inventory (test_051_boundaries.AuditBoundaries.test_root_dotenv_is_part_of_unchanged_original_inventory) ... ok
+test_empty_new_required_file_is_still_required (test_051_migration.CompletenessTests.test_empty_new_required_file_is_still_required) ... ok
+test_incomplete_rename_list_uses_first_alias_only (test_051_migration.CompletenessTests.test_incomplete_rename_list_uses_first_alias_only) ... ok
+test_missing_source_uses_target_example (test_051_migration.CompletenessTests.test_missing_source_uses_target_example) ... ok
+test_new_default_cannot_silently_shadow_removed_custom_source (test_051_migration.CompletenessTests.test_new_default_cannot_silently_shadow_removed_custom_source) ... ok
+test_new_defaults_are_expected_and_verified (test_051_migration.CompletenessTests.test_new_defaults_are_expected_and_verified) ... ok
+test_new_required_file_missing_is_failure (test_051_migration.CompletenessTests.test_new_required_file_missing_is_failure) ... ok
+test_officially_retired_key_must_not_reappear (test_051_migration.CompletenessTests.test_officially_retired_key_must_not_reappear) ... ok
+test_rename_first_alias_is_preserved (test_051_migration.CompletenessTests.test_rename_first_alias_is_preserved) ... ok
+test_unexpected_additional_file_is_failure (test_051_migration.CompletenessTests.test_unexpected_additional_file_is_failure) ... ok
+test_unexpected_additional_key_is_failure (test_051_migration.CompletenessTests.test_unexpected_additional_key_is_failure) ... ok
+test_unknown_existing_variable_and_custom_file_preserved (test_051_migration.CompletenessTests.test_unknown_existing_variable_and_custom_file_preserved) ... ok
+test_complete_recovery_command_writes_separate_evidence_only (test_051_migration.ConfigurationRecoveryTests.test_complete_recovery_command_writes_separate_evidence_only) ... ok
+test_historical_compose_uses_original_local_settings_and_target_changes (test_051_migration.ConfigurationRecoveryTests.test_historical_compose_uses_original_local_settings_and_target_changes) ... ok
+test_recovery_accepts_expected_empty_pin_without_restarting_services (test_051_migration.ConfigurationRecoveryTests.test_recovery_accepts_expected_empty_pin_without_restarting_services) ... ok
+test_recovery_expectation_comes_from_backup_and_rules_not_current_value (test_051_migration.ConfigurationRecoveryTests.test_recovery_expectation_comes_from_backup_and_rules_not_current_value) ... ok
+test_recovery_requires_original_compose_snapshot (test_051_migration.ConfigurationRecoveryTests.test_recovery_requires_original_compose_snapshot) ... ok
+test_recovery_scope_never_authorizes_installation (test_051_migration.ConfigurationRecoveryTests.test_recovery_scope_never_authorizes_installation) ... ok
+test_chained_mapping_converges_before_acceptance (test_051_migration.ConvergenceAndBindingTests.test_chained_mapping_converges_before_acceptance) ... ok
+test_changed_backup_blocks_audit (test_051_migration.ConvergenceAndBindingTests.test_changed_backup_blocks_audit) ... ok
+test_changed_control_source_blocks_audit (test_051_migration.ConvergenceAndBindingTests.test_changed_control_source_blocks_audit) ... ok
+test_changed_rules_block_audit (test_051_migration.ConvergenceAndBindingTests.test_changed_rules_block_audit) ... ok
+test_changed_target_template_blocks_audit (test_051_migration.ConvergenceAndBindingTests.test_changed_target_template_blocks_audit) ... ok
+test_live_assignment_changed_after_review_blocks_install (test_051_migration.ConvergenceAndBindingTests.test_live_assignment_changed_after_review_blocks_install) ... ok
+test_mapping_cycle_is_rejected_before_live_mutation (test_051_migration.ConvergenceAndBindingTests.test_mapping_cycle_is_rejected_before_live_mutation) ... ok
+test_modified_private_plan_is_rejected (test_051_migration.ConvergenceAndBindingTests.test_modified_private_plan_is_rejected) ... ok
+test_native_function_change_is_rejected_before_execution (test_051_migration.ConvergenceAndBindingTests.test_native_function_change_is_rejected_before_execution) ... ok
+test_pending_source_release_migration_blocks_before_upgrade (test_051_migration.ConvergenceAndBindingTests.test_pending_source_release_migration_blocks_before_upgrade) ... ok
+test_plan_and_reports_are_private (test_051_migration.ConvergenceAndBindingTests.test_plan_and_reports_are_private) ... ok
+test_source_template_changed_after_preparation_blocks_install (test_051_migration.ConvergenceAndBindingTests.test_source_template_changed_after_preparation_blocks_install) ... ok
+test_duplicate_env_assignments_rejected (test_051_migration.RejectedInputsTests.test_duplicate_env_assignments_rejected) ... ok
+test_interpolated_value_requires_explicit_review (test_051_migration.RejectedInputsTests.test_interpolated_value_requires_explicit_review) ... ok
+test_invalid_mapping_shape_rejected (test_051_migration.RejectedInputsTests.test_invalid_mapping_shape_rejected) ... ok
+test_native_unquoted_copy_that_loses_value_is_blocked (test_051_migration.RejectedInputsTests.test_native_unquoted_copy_that_loses_value_is_blocked) ... ok
+test_symlink_env_is_never_followed_during_audit (test_051_migration.RejectedInputsTests.test_symlink_env_is_never_followed_during_audit) ... ok
+test_symlink_parent_is_never_followed_during_audit (test_051_migration.RejectedInputsTests.test_symlink_parent_is_never_followed_during_audit) ... ok
+test_traversal_in_backup_rejected (test_051_migration.RejectedInputsTests.test_traversal_in_backup_rejected) ... ok
+test_traversal_in_rule_rejected (test_051_migration.RejectedInputsTests.test_traversal_in_rule_rejected) ... ok
+test_unknown_rule_section_rejected (test_051_migration.RejectedInputsTests.test_unknown_rule_section_rejected) ... ok
+test_chained_relocations_are_rejected_before_application_changes (test_051_migration.RelocationTests.test_chained_relocations_are_rejected_before_application_changes) ... ok
+test_copied_directory_does_not_count_as_verified_move (test_051_migration.RelocationTests.test_copied_directory_does_not_count_as_verified_move) ... ok
+test_cross_device_move_is_rejected_without_data_copy (test_051_migration.RelocationTests.test_cross_device_move_is_rejected_without_data_copy) ... ok
+test_destination_collision_stops_before_data_changes (test_051_migration.RelocationTests.test_destination_collision_stops_before_data_changes) ... ok
+test_file_move_requires_identity_preservation (test_051_migration.RelocationTests.test_file_move_requires_identity_preservation) ... ok
+test_nonperformed_move_blocks_audit (test_051_migration.RelocationTests.test_nonperformed_move_blocks_audit) ... ok
+test_release_created_destination_conflict_is_preflighted (test_051_migration.RelocationTests.test_release_created_destination_conflict_is_preflighted) ... ok
+test_relocation_cannot_run_without_live_path_inventory (test_051_migration.RelocationTests.test_relocation_cannot_run_without_live_path_inventory) ... ok
+test_relocation_symlink_is_rejected (test_051_migration.RelocationTests.test_relocation_symlink_is_rejected) ... ok
+test_custom_pin_is_not_rotated_by_legacy_rule (test_051_migration.SecurityMigrationTests.test_custom_pin_is_not_rotated_by_legacy_rule) ... ok
+test_empty_host_pin_does_not_authorize_arbitrary_runtime_value (test_051_migration.SecurityMigrationTests.test_empty_host_pin_does_not_authorize_arbitrary_runtime_value) ... ok
+test_insecure_legacy_pin_maps_to_empty_and_stays_empty (test_051_migration.SecurityMigrationTests.test_insecure_legacy_pin_maps_to_empty_and_stays_empty) ... ok
+test_legacy_plan_is_rejected_without_restoration (test_051_migration.SecurityMigrationTests.test_legacy_plan_is_rejected_without_restoration) ... ok
+test_unexpected_mutation_is_not_silently_restored (test_051_migration.SecurityMigrationTests.test_unexpected_mutation_is_not_silently_restored) ... Management nginx worker socket: PASS
+Semantic Compose merge verified: docker-compose.yml
+/tmp/tmpw8kn181d: 30.0 GiB free, estimated requirement 60.0 GiB (including reserve)
+/tmp/tmpw8kn181d: 130.0 GiB free, estimated requirement 60.0 GiB (including reserve)
+CONFIGURATION AUDIT: FAILED
+Values as expected: 0
+Required files: 1
+Unexpected differences: 1
+Plan ID: 9f15fa8de3b1aaaf0a6310eca7574966bf9867af38d68ea9a6b2d85906df0e78
+Report without values: /tmp/tmpfxxchko3/audit/supported-env-restoration.txt
+ok
+test_boolean_conversion_matches_native_case (test_051_migration_model.MigrationModelTests.test_boolean_conversion_matches_native_case) ... ok
+test_cycle_is_rejected (test_051_migration_model.MigrationModelTests.test_cycle_is_rejected) ... ok
+test_empty_existing_source_is_not_replaced_by_example (test_051_migration_model.MigrationModelTests.test_empty_existing_source_is_not_replaced_by_example) ... ok
+test_empty_string_is_a_value_not_no_match (test_051_migration_model.MigrationModelTests.test_empty_string_is_a_value_not_no_match) ... ok
+test_existing_destination_wins_for_direct_copy (test_051_migration_model.MigrationModelTests.test_existing_destination_wins_for_direct_copy) ... ok
+test_final_state_is_idempotent (test_051_migration_model.MigrationModelTests.test_final_state_is_idempotent) ... ok
+test_inputs_unchanged (test_051_migration_model.MigrationModelTests.test_inputs_unchanged) ... ok
+test_integer_zero_is_stringified_like_native (test_051_migration_model.MigrationModelTests.test_integer_zero_is_stringified_like_native) ... ok
+test_k8s_only_file_not_deleted_without_removed_assignment (test_051_migration_model.MigrationModelTests.test_k8s_only_file_not_deleted_without_removed_assignment) ... ok
+test_later_source_can_overwrite_same_new_destination_key (test_051_migration_model.MigrationModelTests.test_later_source_can_overwrite_same_new_destination_key) ... ok
+test_missing_source_example_fallback (test_051_migration_model.MigrationModelTests.test_missing_source_example_fallback) ... ok
+test_plan_snapshots_are_independent (test_051_migration_model.MigrationModelTests.test_plan_snapshots_are_independent) ... ok
+test_removed_file_can_be_recreated_from_target_template (test_051_migration_model.MigrationModelTests.test_removed_file_can_be_recreated_from_target_template) ... ok
+test_rename_does_not_overwrite_existing_destination (test_051_migration_model.MigrationModelTests.test_rename_does_not_overwrite_existing_destination) ... ok
+test_source_values_are_snapshot_within_one_source_section (test_051_migration_model.MigrationModelTests.test_source_values_are_snapshot_within_one_source_section) ... ok
+test_unbounded_chain_is_rejected (test_051_migration_model.MigrationModelTests.test_unbounded_chain_is_rejected) ... ok
+test_unmatched_custom_value_is_preserved (test_051_migration_model.MigrationModelTests.test_unmatched_custom_value_is_preserved) ... ok
+test_duplicate_keys_are_rejected (test_051_migration_model.MigrationParserTests.test_duplicate_keys_are_rejected) ... ok
+test_duplicate_rule_keys_rejected (test_051_migration_model.MigrationParserTests.test_duplicate_rule_keys_rejected) ... ok
+test_empty_assignment_does_not_consume_next_line (test_051_migration_model.MigrationParserTests.test_empty_assignment_does_not_consume_next_line) ... ok
+test_unassigned_multiline_and_interpolation_rejected (test_051_migration_model.MigrationParserTests.test_unassigned_multiline_and_interpolation_rejected) ... ok
+test_unknown_sections_and_wrong_shapes_rejected (test_051_migration_model.MigrationParserTests.test_unknown_sections_and_wrong_shapes_rejected) ... ok
+test_every_official_direct_copy_preserves_custom_value (test_051_migration_model.UpstreamMatrixTests.test_every_official_direct_copy_preserves_custom_value) ... ok
+test_every_official_file_rename_preserves_custom_value (test_051_migration_model.UpstreamMatrixTests.test_every_official_file_rename_preserves_custom_value) ... ok
+test_every_official_removed_variable_is_retired (test_051_migration_model.UpstreamMatrixTests.test_every_official_removed_variable_is_retired) ... ok
+test_every_official_value_mapping_branch_matches_native (test_051_migration_model.UpstreamMatrixTests.test_every_official_value_mapping_branch_matches_native)
+Exercise uncommon source values absent from default-version fixtures. ... ok
+test_target_2610_against_five_source_versions_and_both_profiles (test_051_migration_model.UpstreamMatrixTests.test_target_2610_against_five_source_versions_and_both_profiles) ... ok
+test_core_reuses_bound_plan_instead_of_regenerating_it (test_051_prepare_workflow.PreparedWorkflowTests.test_core_reuses_bound_plan_instead_of_regenerating_it) ... ok
+test_core_stale_plan_fails_without_replacing_reference (test_051_prepare_workflow.PreparedWorkflowTests.test_core_stale_plan_fails_without_replacing_reference) ... ok
+test_explicit_recovery_checkpoint_replaces_only_legacy_context (test_051_prepare_workflow.PreparedWorkflowTests.test_explicit_recovery_checkpoint_replaces_only_legacy_context) ... ok
+test_host_blocks_configuration_drift_before_any_installation (test_051_prepare_workflow.PreparedWorkflowTests.test_host_blocks_configuration_drift_before_any_installation) ... ok
+test_host_installs_cached_plan_without_resolve_download_or_replan (test_051_prepare_workflow.PreparedWorkflowTests.test_host_installs_cached_plan_without_resolve_download_or_replan) ... ok
+test_legacy_recovery_is_visible_but_never_retryable (test_051_prepare_workflow.PreparedWorkflowTests.test_legacy_recovery_is_visible_but_never_retryable) ... ok
+test_native_generated_plan_matches_review_export_contract (test_051_prepare_workflow.PreparedWorkflowTests.test_native_generated_plan_matches_review_export_contract) ... ok
+test_new_compose_override_invalidates_readiness (test_051_prepare_workflow.PreparedWorkflowTests.test_new_compose_override_invalidates_readiness) ... ok
+test_original_configuration_drift_invalidates_readiness (test_051_prepare_workflow.PreparedWorkflowTests.test_original_configuration_drift_invalidates_readiness) ... ok
+test_private_plan_change_invalidates_readiness (test_051_prepare_workflow.PreparedWorkflowTests.test_private_plan_change_invalidates_readiness) ... ok
+test_recovery_checkpoint_cannot_rebind_another_root (test_051_prepare_workflow.PreparedWorkflowTests.test_recovery_checkpoint_cannot_rebind_another_root) ... ok
+test_review_pointer_change_invalidates_readiness (test_051_prepare_workflow.PreparedWorkflowTests.test_review_pointer_change_invalidates_readiness) ... ok
+test_tampered_new_plan_cannot_fall_back_to_recovery (test_051_prepare_workflow.PreparedWorkflowTests.test_tampered_new_plan_cannot_fall_back_to_recovery) ... ok
+test_all_migration_and_verification_dependencies_are_shipped (test_051_prepare_workflow.RemoteSupportTests.test_all_migration_and_verification_dependencies_are_shipped) ... ok
+test_ambiguous_boolean_or_compound_types_block (test_051_runtime_environment.RuntimeEnvironmentTests.test_ambiguous_boolean_or_compound_types_block) ... ok
+test_duplicate_image_only_default_rejected (test_051_runtime_environment.RuntimeEnvironmentTests.test_duplicate_image_only_default_rejected) ... ok
+test_duplicate_runtime_entries_are_ambiguous_even_if_equal (test_051_runtime_environment.RuntimeEnvironmentTests.test_duplicate_runtime_entries_are_ambiguous_even_if_equal) ... ok
+test_exact_value_and_empty_value_preserved (test_051_runtime_environment.RuntimeEnvironmentTests.test_exact_value_and_empty_value_preserved) ... ok
+test_explicit_compose_unset_requires_runtime_absence (test_051_runtime_environment.RuntimeEnvironmentTests.test_explicit_compose_unset_requires_runtime_absence) ... ok
+test_healthy_container_with_stale_secret_is_not_verified (test_051_runtime_environment.RuntimeEnvironmentTests.test_healthy_container_with_stale_secret_is_not_verified) ... ok
+test_image_only_defaults_are_not_configuration_drift (test_051_runtime_environment.RuntimeEnvironmentTests.test_image_only_defaults_are_not_configuration_drift) ... ok
+test_malformed_runtime_entry_never_leaks_its_content (test_051_runtime_environment.RuntimeEnvironmentTests.test_malformed_runtime_entry_never_leaks_its_content) ... ok
+test_null_or_integer_resolved_values_have_explicit_meaning (test_051_runtime_environment.RuntimeEnvironmentTests.test_null_or_integer_resolved_values_have_explicit_meaning) ... ok
+test_static_environment_mismatch_fails_without_restart_or_timeout_wait (test_051_runtime_environment.RuntimeEnvironmentTests.test_static_environment_mismatch_fails_without_restart_or_timeout_wait) ... VERIFYING SERVICES (0/1)
+ok
+test_export_contains_only_allowlisted_value_free_reports (test_051_workflow.AuditReviewTests.test_export_contains_only_allowlisted_value_free_reports) ... ok
+test_invalid_or_unvalidated_public_plan_rejected (test_051_workflow.AuditReviewTests.test_invalid_or_unvalidated_public_plan_rejected) ... ok
+test_metadata_cannot_escape_selected_release (test_051_workflow.AuditReviewTests.test_metadata_cannot_escape_selected_release) ... ok
+test_metadata_symlink_rejected (test_051_workflow.AuditReviewTests.test_metadata_symlink_rejected) ... ok
+test_nested_private_data_rejected (test_051_workflow.AuditReviewTests.test_nested_private_data_rejected) ... ok
+test_oversized_report_rejected (test_051_workflow.AuditReviewTests.test_oversized_report_rejected) ... ok
+test_plan_view_excludes_audit_and_private_expectations (test_051_workflow.AuditReviewTests.test_plan_view_excludes_audit_and_private_expectations) ... ok
+test_private_json_cannot_be_mislabelled_as_public (test_051_workflow.AuditReviewTests.test_private_json_cannot_be_mislabelled_as_public) ... ok
+test_report_symlink_rejected (test_051_workflow.AuditReviewTests.test_report_symlink_rejected) ... ok
+test_review_directory_symlink_rejected (test_051_workflow.AuditReviewTests.test_review_directory_symlink_rejected) ... ok
+test_selected_release_must_match_public_plan (test_051_workflow.AuditReviewTests.test_selected_release_must_match_public_plan) ... ok
+test_audit_review_requires_both_session_and_origin_and_runs_unprivileged (test_051_workflow.ReviewAuthenticationTests.test_audit_review_requires_both_session_and_origin_and_runs_unprivileged) ... ok
+test_configuration_failure_blocks_runtime_and_installation (test_051_workflow.VerificationModeTests.test_configuration_failure_blocks_runtime_and_installation) ... ok
+test_configuration_only_never_starts_or_queries_runtime (test_051_workflow.VerificationModeTests.test_configuration_only_never_starts_or_queries_runtime) ... Configuration verified. Runtime and installation acceptance were not changed.
+ok
+test_historical_recovery_never_authorizes_restart (test_051_workflow.VerificationModeTests.test_historical_recovery_never_authorizes_restart) ... ok
+test_historical_recovery_verifies_both_without_changing_acceptance (test_051_workflow.VerificationModeTests.test_historical_recovery_verifies_both_without_changing_acceptance) ... Configuration and runtime verified. Historical migration and updater continuity were not reassessed; original installation acceptance is unchanged.
+ok
+test_legacy_plan_error_blocks_full_verification (test_051_workflow.VerificationModeTests.test_legacy_plan_error_blocks_full_verification) ... ok
+test_post_runtime_configuration_drift_blocks_completion (test_051_workflow.VerificationModeTests.test_post_runtime_configuration_drift_blocks_completion) ... ok
+test_retry_cannot_be_requested_for_partial_verification (test_051_workflow.VerificationModeTests.test_retry_cannot_be_requested_for_partial_verification) ... ok
+test_runtime_only_never_reads_configuration_or_changes_acceptance (test_051_workflow.VerificationModeTests.test_runtime_only_never_reads_configuration_or_changes_acceptance) ... Runtime verified. Configuration and installation acceptance were not changed.
+ok
+test_unverified_migration_cannot_be_completed_from_healthy_runtime (test_051_workflow.VerificationModeTests.test_unverified_migration_cannot_be_completed_from_healthy_runtime) ... ok
+test_updater_restart_blocks_full_acceptance (test_051_workflow.VerificationModeTests.test_updater_restart_blocks_full_acceptance) ... ok
+test_isolated_execution_ignores_shadow_release_and_json_modules (test_052_catalog.CatalogCliTests.test_isolated_execution_ignores_shadow_release_and_json_modules) ... ok
+test_offline_catalog_executes_outside_scripts_working_directory (test_052_catalog.CatalogCliTests.test_offline_catalog_executes_outside_scripts_working_directory) ... ok
+test_python_safe_path_does_not_break_direct_catalog_execution (test_052_catalog.CatalogCliTests.test_python_safe_path_does_not_break_direct_catalog_execution) ... ok
+test_unsupported_cli_action_returns_nonzero (test_052_catalog.CatalogCliTests.test_unsupported_cli_action_returns_nonzero) ... ok
+test_authenticated_cross_origin_request_does_not_launch_catalog_worker (test_052_catalog.CatalogRouteTests.test_authenticated_cross_origin_request_does_not_launch_catalog_worker) ... ok
+test_authenticated_route_drops_privileges_and_executes_absolute_script_isolated (test_052_catalog.CatalogRouteTests.test_authenticated_route_drops_privileges_and_executes_absolute_script_isolated) ... ok
+test_unauthenticated_request_does_not_launch_catalog_worker (test_052_catalog.CatalogRouteTests.test_unauthenticated_request_does_not_launch_catalog_worker) ... ok
+test_failed_checksums_preserve_source_and_cache_and_do_not_execute_setup (test_052_installation.InstallationBytecodeTests.test_failed_checksums_preserve_source_and_cache_and_do_not_execute_setup) ... ok
+test_installer_uses_new_same_sized_source_despite_matching_old_timestamp_cache (test_052_installation.InstallationBytecodeTests.test_installer_uses_new_same_sized_source_despite_matching_old_timestamp_cache) ... ok
+test_current_config_no_scan (test_proxy_hotfix2.LegacyTests.test_current_config_no_scan) ... ok
+test_custom_legacy_rejected (test_proxy_hotfix2.LegacyTests.test_custom_legacy_rejected) ... ok
+test_exact_legacy_regenerates_current (test_proxy_hotfix2.LegacyTests.test_exact_legacy_regenerates_current) ... ok
+test_image_read_never_pulls (test_proxy_hotfix2.LegacyTests.test_image_read_never_pulls) ... ok
+test_new_mount_not_legacy (test_proxy_hotfix2.LegacyTests.test_new_mount_not_legacy) ... ok
+test_no_older_image_rejected (test_proxy_hotfix2.LegacyTests.test_no_older_image_rejected) ... ok
+test_writable_or_wrong_mount_rejected (test_proxy_hotfix2.LegacyTests.test_writable_or_wrong_mount_rejected) ... ok
+test_wrong_auth_rejected (test_proxy_hotfix2.LegacyTests.test_wrong_auth_rejected) ... ok
+test_both_profiles_reach_key_creation (test_setup_hotfix.SetupBootstrapTests.test_both_profiles_reach_key_creation) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/traceback.py:241: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpq2ap07b1/state/host/private/lock' mode='a' encoding='UTF-8'>
+  tb.tb_frame.clear()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/traceback.py:241: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmphv9nuytz/state/client/private/lock' mode='a' encoding='UTF-8'>
+  tb.tb_frame.clear()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_hostname_validation (test_setup_hotfix.SetupBootstrapTests.test_hostname_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 265 tests in 39.249s
+
+OK (skipped=7)
+Recognized exact legacy updater nginx template from ghcr.io/idaholab/malcolm/nginx-proxy:26.06.1; regenerating from current image.
+test_checksum_inventory_must_cover_every_member (test_package_compatibility.CompatibilityPackagingTests.test_checksum_inventory_must_cover_every_member) ... ok
+test_digest_argument_cannot_select_an_unreviewed_baseline (test_package_compatibility.CompatibilityPackagingTests.test_digest_argument_cannot_select_an_unreviewed_baseline) ... ok
+test_explicit_directories_restore_public_code_permissions_with_private_umask (test_package_compatibility.CompatibilityPackagingTests.test_explicit_directories_restore_public_code_permissions_with_private_umask) ... ok
+test_link_and_duplicate_members_are_rejected_without_extraction (test_package_compatibility.CompatibilityPackagingTests.test_link_and_duplicate_members_are_rejected_without_extraction) ... ok
+test_modified_baseline_member_fails_hash_validation (test_package_compatibility.CompatibilityPackagingTests.test_modified_baseline_member_fails_hash_validation) ... ok
+test_retag_does_not_change_config_or_layer_bytes (test_package_compatibility.CompatibilityPackagingTests.test_retag_does_not_change_config_or_layer_bytes) ... ok
+test_source_inventory_excludes_caches_but_rejects_binaries_and_links (test_package_compatibility.CompatibilityPackagingTests.test_source_inventory_excludes_caches_but_rejects_binaries_and_links) ... ok
+test_source_package_is_independent_of_mtime_and_owner_metadata (test_package_compatibility.CompatibilityPackagingTests.test_source_package_is_independent_of_mtime_and_owner_metadata) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.017s
+
+OK
+PASS initial log follows bottom
+PASS reviewing earlier log preserves scroll offset
+PASS unchanged log not rewritten
+PASS new output follows bottom
+PASS clipboard contains entire available log
+PASS legacy clipboard fallback
+PASS manual selection fallback
+PASS empty or revoked log clears copy access
+PASS fixed-height scrollable markup and CSS
+PASS persisted theme restored
+PASS theme change and invalid fallback
+PASS compression toggle and lazy refresh
+PASS compact markup, theme styles, no detection content
+PASS idle polling 30s
+PASS active polling 5s
+PASS reconnect polling 5s
+PASS pending question polling 5s
+PASS reschedule on activity
+PASS review controls require authenticated access to an available plan
+PASS plan shown as text and requested only for the selected release
+PASS audit download uses bounded returned content and releases object URL
+PASS closing or signing out clears displayed review content
+PASS review response arriving after sign-out is discarded
+PASS review errors are visible and do not leave controls locked
+PASS separate verification actions and accessible bounded review markup

@@ -1,0 +1,9 @@
+*
+!Dockerfiles/
+!Dockerfiles/updater.Dockerfile
+!updater/
+!updater/source/
+!updater/source/Cargo.toml
+!updater/source/Cargo.lock
+!updater/source/src/
+!updater/source/src/**

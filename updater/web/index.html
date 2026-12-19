@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malcolm Update Management</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><span class="logo" aria-hidden="true"></span><div>Malcolm Update Management<small>updater 0.9.0</small></div></div>
+  <nav class="tabs" id="tabs" hidden><a href="#malcolm">Malcolm</a><a href="#hedgehogs">Hedgehogs<span class="badge" id="pending-badge" hidden></span></a><a href="#storage">Storage</a><a href="#settings">Settings</a><a href="#activity">Activity</a></nav>
+  <div class="who"><a href="#settings" id="clock" class="tag" hidden></a><span class="user"><button type="button" class="sm ghost" id="access" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu">Sign in required</button>
+    <span class="menu" id="user-menu" role="menu" aria-label="Theme" hidden><span class="menu-label" aria-hidden="true">Theme</span><button type="button" role="menuitemradio" data-value="light" aria-checked="false">Light</button><button type="button" role="menuitemradio" data-value="dark-blue" aria-checked="false">Dark Blue</button><button type="button" role="menuitemradio" data-value="dark-green" aria-checked="false">Dark Green</button></span></span><button class="sm ghost" id="end-admin" hidden>Sign out</button></div>
+</div></header>
+<div class="conn"><div class="wrap" id="connection">Connecting…</div></div>
+
+<main class="wrap">
+<section class="view on" id="v-login">
+  <div class="panel">
+    <h2>Administrator sign-in</h2>
+    <p class="sub">Malcolm's own sign-in protects this page; updater actions need the separate updater administrator.</p>
+    <form id="login-form" class="row">
+      <label class="f">Account<input id="login-user" value="updater-admin" autocomplete="username"></label>
+      <label class="f">Password<input type="password" id="login-pass" autocomplete="current-password" required></label>
+      <button class="pri">Sign in</button>
+    </form>
+  </div>
+</section>
+
+<section class="view" id="v-malcolm">
+  <div class="mtop">
+    <div class="panel">
+      <div class="row spread"><h1>Malcolm update</h1><span class="tag" id="m-health"></span></div>
+      <div class="ver"><span class="big" id="m-current">—</span><span class="big meta">→</span><span class="big to" id="m-target">—</span></div>
+      <div class="metro wide" id="m-line"></div>
+      <div class="legend wide"><span>Selected</span><span>Prepared</span><span>Checks passed</span><span>Installed</span><span>Verified</span></div>
+      <p class="cap" id="ready-info"></p>
+      <p class="warn" id="m-tcp-lp" hidden></p>
+      <div class="row">
+        <button class="pri" data-job="8">Prepare Malcolm Release</button>
+        <button class="pri" data-job="5" disabled>Install Malcolm Release</button>
+        <button class="pri" data-job="13" disabled>Prepare &amp; Install Malcolm</button>
+        <button data-job="6">Prepare Hedgehog Release</button>
+      </div>
+      <p class="msg" id="state"></p>
+      <div id="transfer" hidden><span id="transfer-label"></span> <progress id="transfer-percent" max="100"></progress></div>
+    </div>
+    <div class="panel">
+      <h2>Choose release</h2>
+      <label class="f">Source<select id="source"><option value="online">GitHub (online)</option><option value="offline">Local directory</option></select></label>
+      <label class="f" id="folderlabel" hidden>Release directory<input id="folder" value="/home/malcolm/offline"></label>
+      <label class="f">Target release<select id="release"><option value="">Latest stable</option></select></label>
+      <div class="row"><button class="sm" id="refresh-releases">Refresh releases</button><span class="meta" id="relstatus" role="status"></span></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h2>Review</h2>
+      <p class="sub">The migration plan and the configuration audit of the selected, prepared release. They open in a scrollable window.</p>
+      <div class="row"><button class="sm" type="button" id="view-plan" disabled>View plan</button><button class="sm" type="button" id="view-audit" disabled>View audit</button><button class="sm" type="button" id="download-audit" disabled>Download audit</button></div>
+    </div>
+    <div class="panel">
+      <h2>Recovery</h2>
+      <p class="sub">Verification runs automatically after installing. Use these to repeat it or to recover from a checkpoint.</p>
+      <label class="f">Startup timeout (seconds)<input id="startup-timeout" type="number" min="30" max="7200" value="900"></label>
+      <div class="row"><button class="sm" data-job="11" disabled>Verify Configuration</button><button class="sm" data-job="12" disabled>Verify Runtime</button><button class="sm" data-job="9" disabled>Verify Installation</button><button class="sm" data-job="10" disabled>Retry Start &amp; Verify</button></div>
+      <pre id="runtime-report" hidden></pre>
+    </div>
+  </div>
+  <details class="panel"><summary>Preparation details</summary>
+    <div class="scroll"><table class="list"><thead><tr><th>Release</th><th>Profile</th><th>Status</th><th>Images</th><th>Archive</th><th>Compression (input / output)</th><th>Elapsed</th><th>Free space</th><th>Integrity</th></tr></thead><tbody id="release-states"></tbody></table></div>
+  </details>
+</section>
+
+<section class="view" id="v-hedgehogs">
+  <div class="head"><h1>Hedgehogs</h1>
+    <div class="row"><label class="row meta">Target release <select id="hh-target"></select></label><button class="pri" type="button" id="hh-add">+ Add Hedgehog</button></div></div>
+
+  <details class="joinbox" id="join-box" hidden><summary><span id="join-summary"></span></summary>
+    <div class="row spread"><span class="tag" id="window-tag"></span><button class="sm" type="button" id="window-toggle"></button></div>
+    <p class="meta">Compare the verification code with the one on the Hedgehog before approving: <code>malcolm-updater-sensor code</code> shows the same 8 digits.</p>
+    <div class="scroll"><table class="list"><thead><tr><th>Hedgehog</th><th>Seen from</th><th>Verification</th><th></th></tr></thead><tbody id="pending-rows"></tbody></table></div>
+  </details>
+
+  <div class="row tools"><input id="hh-search" type="search" placeholder="Search name or address" aria-label="Search Hedgehogs"><select id="hh-group" aria-label="Filter by group"></select><select id="hh-profile" aria-label="Filter by profile"></select><button type="button" id="groups-manage">Groups</button></div>
+  <div class="chips" id="hh-chips"></div>
+  <div class="allbanner" id="hh-all" hidden></div>
+  <div class="scroll"><table class="tbl"><thead><tr><th><input type="checkbox" id="hh-check-page" aria-label="Select all on this page"></th><th>Hedgehog</th><th>Profile</th><th>Version</th><th>Disk free</th><th><div class="legend"><span>Joined</span><span>Download</span><span>SHA-256</span><span>Install</span><span>Done</span></div></th><th>Next step</th></tr></thead><tbody id="hh-rows"></tbody></table></div>
+  <div class="pager"><label class="row meta">Rows per page <select id="hh-per"><option>10</option><option selected>20</option><option>30</option><option>50</option><option>100</option></select> <span id="hh-range"></span></label><div class="pages" id="hh-pages"></div></div>
+  <p class="msg" id="hh-msg" role="status"></p>
+</section>
+
+<section class="view" id="v-activity">
+  <div class="head"><div><h1>Activity</h1><p class="sub">Output of the current or last job on Malcolm, then the operator decisions.</p></div><div class="row"><button class="sm" id="copy-log" disabled>Copy Log</button><span class="meta" id="copy-log-status"></span></div></div>
+  <pre id="log" tabindex="0"></pre>
+  <h2 class="gap">Decisions</h2>
+  <p class="sub">Approvals, joins, groups and settings, newest first.</p>
+  <pre id="mlog" class="scrollbox" tabindex="0"></pre>
+</section>
+
+<section class="view" id="v-storage">
+  <div class="head"><div><h1>Storage</h1><p class="sub">Active, rollback and in-transfer releases are protected from deletion.</p></div><button class="sm" id="storage-refresh">Refresh storage</button></div>
+  <pre id="storage-info"></pre>
+  <div class="scroll"><table class="list"><thead><tr><th>Release</th><th>Size</th><th>Protection</th><th></th></tr></thead><tbody id="storage-rows"></tbody></table></div>
+  <p class="msg" id="storage-msg"></p>
+</section>
+
+<section class="view" id="v-settings">
+  <div class="head"><div><h1>Settings</h1><p class="sub">Time, Malcolm's uplink, joining, firewall, transfer profiles, compression and appearance.</p></div>
+    <div class="row"><span class="msg" id="settings-msg" role="status"></span><button class="pri" id="settings-save" form="settings-form">Save settings</button></div></div>
+  <div class="errors" id="settings-errors" hidden></div>
+  <form id="settings-form" class="grid2">
+    <div class="panel">
+      <div class="row spread" id="time"><h2>Time</h2><span class="tag" id="time-tag"></span></div>
+      <p class="sub">All times, windows and logs use this time zone (timedatectl on Malcolm).</p>
+      <label class="f">Time zone<input id="set-tz" spellcheck="false"></label>
+      <label class="f">NTP servers (comma separated)<input id="set-ntp" spellcheck="false"></label>
+      <label class="ck"><input type="checkbox" id="set-ntp-replace">Disable other server/pool lines in ntp.conf</label>
+      <label class="ck"><input type="checkbox" id="set-serve">Malcolm serves time to Hedgehogs (first NTP source for Hedgehogs)</label>
+      <pre id="time-peers" hidden></pre>
+    </div>
+    <div class="panel">
+      <h2>Malcolm uplink</h2>
+      <p class="sub">Protects the interface the updates leave through. Other traffic always goes first.</p>
+      <dl class="kv" id="uplink-kv"></dl>
+      <label class="f">Share for updates (%)<input id="set-share" type="number" min="1" max="100" value="50"></label>
+      <label class="f">Link capacity<select id="set-linkmode"><option value="port">Port speed</option><option value="manual">Set manually (kbit/s)</option></select></label>
+      <label class="f" id="set-linkkbit-label" hidden>Capacity (kbit/s)<input id="set-linkkbit" type="number" min="1000"></label>
+      <label class="f">Simultaneous transfers<input id="set-slots" type="number" min="1" max="128" value="32"></label>
+      <label class="ck"><input type="checkbox" id="set-shaping">Lowest priority on this interface (traffic shaping)</label>
+    </div>
+    <div class="panel" id="joining">
+      <h2>Joining</h2>
+      <label class="f">Networks allowed to ask to join (comma separated)<input id="set-networks" placeholder="198.51.100.0/24"></label>
+      <label class="f">Join window length<select id="set-window"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="120">2 hours</option></select></label>
+      <p class="meta">Time, uplink and joining are saved together with the button at the top.</p>
+    </div>
+    <div class="panel">
+      <div class="row spread"><h2>Firewall on TCP 8448</h2><span class="tag" id="fw-tag"></span></div>
+      <p class="sub">Default deny. The updater adds and removes only its own labelled UFW rules; your other rules are left alone.</p>
+      <dl class="kv" id="fw-kv"></dl>
+      <details><summary>Rules and blocked addresses</summary><table class="list" id="fw-rules"></table></details>
+    </div>
+  </form>
+  <div class="row spread gap"><div><h2>Transfer profiles</h2><p class="sub">Templates of windows and limits. A Hedgehog follows its profile until you customise it. Times are Malcolm server time.</p></div><button class="sm" type="button" id="profile-new">New profile</button></div>
+  <div class="grid2" id="profile-cards"></div>
+  <div class="panel gap">
+    <div class="row spread"><h2>Compression of prepared archives</h2><button class="sm" id="compression-toggle" aria-expanded="false" type="button">Show Settings</button></div>
+    <div id="compression-panel" hidden>
+      <form id="compression-form">
+        <label class="f">Profile<select id="compression-profile"><option value="fast">Fast</option><option value="balanced">Balanced</option><option value="maximum">Maximum</option><option value="custom">Custom</option></select></label>
+        <label class="f">XZ level<input id="compression-level" type="number" min="0" max="9"></label>
+        <label class="f">Workers (0 = automatic)<input id="compression-threads" type="number" min="0"></label>
+        <label class="f">Memory limit MiB (0 = automatic)<input id="compression-memory" type="number" min="0"></label>
+        <div class="row"><button class="pri" id="compression-save">Save compression</button><button type="button" class="sm" id="compression-refresh">Refresh</button></div>
+      </form>
+      <p class="meta" id="compression-info"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="bulk" id="bulk" role="region" aria-label="Bulk actions"><b id="bulk-count"></b><span class="row" id="bulk-buttons"></span><button class="ghost" id="bulk-clear">Clear</button></div>
+<div class="shade" id="shade" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Hedgehog details"></aside>
+
+<dialog id="decision-dialog"><form id="decision-form" method="dialog">
+  <h2 id="decision-title"></h2><p class="sub" id="decision-message"></p><div id="decision-fields"></div>
+  <p class="msg err" id="decision-error"></p>
+  <div class="row spread"><button type="button" id="decision-abort">Abort</button><button class="pri" id="decision-continue">Continue</button></div>
+</form></dialog>
+
+<dialog id="review-dialog" class="wide">
+  <div class="row spread"><h2 id="review-title"></h2><button class="sm" id="review-close">Close</button></div>
+  <p class="meta" id="review-scope"></p>
+  <pre id="review-output" tabindex="0"></pre>
+</dialog>
+
+<dialog id="editor" class="wide"><form id="editor-form" method="dialog">
+  <div class="row spread"><div><h2 id="ed-title">Windows and limits</h2><p class="meta" id="ed-zone"></p></div><label class="row meta" id="ed-from-row">Start from profile <select id="ed-from"></select></label></div>
+  <div class="week" id="ed-week"></div>
+  <p class="meta" id="ed-total"></p>
+  <div class="wrow meta"><span>Type</span><span>Days</span><span>From – to</span><span>Max rate</span><span>MB per window</span><span></span></div>
+  <div id="ed-windows"></div>
+  <div id="ed-warn"></div>
+  <div class="row"><button type="button" class="sm" data-add="download">+ Download window</button><button type="button" class="sm" data-add="install">+ Install window</button></div>
+  <h2>Link and limits</h2>
+  <div class="grid2">
+    <label class="f" id="ed-link-label">Link type (icon in the Hedgehog list)<select id="ed-link"></select></label>
+    <label class="f">Link capacity kbit/s (0 = measure automatically)<input id="ed-capacity" type="number" min="0"></label>
+    <label class="f">MB per day (0 = none)<input id="ed-day" type="number" min="0"></label>
+    <label class="f">MB per month (0 = none)<input id="ed-month" type="number" min="0"></label>
+    <label class="f">Month starts on day<select id="ed-billing"></select></label>
+  </div>
+  <label class="ck"><input type="checkbox" id="ed-yield">Yield to other traffic on the link</label>
+  <label class="ck"><input type="checkbox" id="ed-dscp">Mark as low priority (DSCP CS1)</label>
+  <label class="ck"><input type="checkbox" id="ed-keep">Keep the previous version's images for rollback</label>
+  <label class="ck"><input type="checkbox" id="ed-drop">Delete the downloaded archive once the installation is verified</label>
+  <p class="meta">Transfers stop at 90% of a cap and resume in the next period; counting includes about 4% protocol overhead.</p>
+  <p class="msg err" id="ed-error"></p>
+  <div class="row spread"><span class="meta" id="ed-scope"></span><div class="row"><button type="button" id="ed-cancel">Cancel</button><button class="pri" id="ed-save">Save</button></div></div>
+</form></dialog>
+
+<dialog id="add-dialog" class="wide" aria-labelledby="add-title">
+  <div class="row spread"><div><h2 id="add-title">Add a Hedgehog</h2><p class="meta">Run the installer on the Hedgehog. It joins with its registration code, or asks to join while the join window is open.</p></div><button class="ghost" type="button" id="add-close">Close</button></div>
+  <div class="grid2">
+    <div class="panel">
+      <h2>With a registration code</h2>
+      <p class="sub">The installer prints this code once. It carries the Hedgehog's name, its address and its key fingerprint.</p>
+      <label class="f">Registration code<textarea id="enroll-code" spellcheck="false"></textarea></label>
+      <button class="sm" type="button" id="enroll-preview">Check code</button>
+      <div id="enroll-details" hidden>
+        <dl class="kv" id="enroll-kv"></dl>
+        <label class="f gap">Allow from (source address as Malcolm sees it)<input id="enroll-allow" spellcheck="false"></label>
+        <p class="meta" id="enroll-note"></p>
+        <p class="meta">Joining allows this address to reach Malcolm on TCP 8448 with a labelled UFW rule.</p>
+        <button class="pri" type="button" id="enroll-submit">Join Hedgehog</button>
+      </div>
+      <details><summary>Where to find the code on the Hedgehog</summary><pre>su -
+malcolm-updater-sensor code</pre><p class="meta">The installer also prints it once and shows a reminder at login until the Hedgehog has joined.</p></details>
+      <p class="msg" id="enroll-msg" role="status"></p>
+    </div>
+    <div class="panel">
+      <h2>Let it ask to join</h2>
+      <p class="sub">Open the join window, then run the installer. Hedgehogs from the allowed networks appear above the list as new Hedgehogs that want to join.</p>
+      <dl class="kv" id="add-window-kv"></dl>
+      <div class="row gap"><button class="pri sm" type="button" id="add-window">Open join window</button><a class="meta" href="#settings">Change these in Settings › Joining</a></div>
+    </div>
+    <div class="panel">
+      <h2>Hedgehog installer</h2>
+      <p class="sub">Copy the trust profile (this Malcolm's identity) to the Hedgehog as <code>/tmp/malcolm-profile.json</code>, then run the installer of this release as root:</p>
+      <pre id="add-command"></pre>
+      <div class="row gap"><button class="sm" type="button" id="trust-copy">Copy profile</button><button class="sm" type="button" id="trust-download">Download malcolm-profile.json</button><span class="meta" id="trust-msg"></span></div>
+      <details><summary>Show trust profile</summary><pre id="trust-profile" class="scrollbox"></pre></details>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="groups-dialog" aria-labelledby="groups-title">
+  <h2 id="groups-title">Groups</h2>
+  <p class="sub">Group Hedgehogs by site, rollout ring or pilot. A Hedgehog can be in more than one group. Filter on a group, then select all matching to approve them together.</p>
+  <div id="groups-list"></div>
+  <div class="row gap"><input id="group-new" placeholder="New group name" maxlength="40" aria-label="New group name"><button class="pri" type="button" id="group-create">Create group</button></div>
+  <p class="msg err" id="groups-error"></p>
+  <div class="row spread"><span></span><button type="button" id="groups-close">Close</button></div>
+</dialog>
+
+<dialog id="assign-dialog" aria-labelledby="assign-title"><form id="assign-form" method="dialog">
+  <h2 id="assign-title"></h2>
+  <p class="sub">Tick to add, untick to remove. A dash means only some of them are in that group; leave it to keep it that way.</p>
+  <div id="assign-list"></div>
+  <p class="msg err" id="assign-error"></p>
+  <div class="row spread"><button type="button" id="assign-cancel">Cancel</button><button class="pri">Save</button></div>
+</form></dialog>
+</body>
+</html>

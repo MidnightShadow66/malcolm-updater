@@ -1,0 +1,177 @@
+test_catalog_cache_and_resolve (test_0410.GithubCache.test_catalog_cache_and_resolve) ... ok
+test_first_rate_limit (test_0410.GithubCache.test_first_rate_limit) ... ok
+test_last_allowed_request (test_0410.GithubCache.test_last_allowed_request) ... ok
+test_metadata_cache (test_0410.GithubCache.test_metadata_cache) ... ok
+test_offline_no_network (test_0410.GithubCache.test_offline_no_network) ... ok
+test_other_403_not_rate_limit (test_0410.GithubCache.test_other_403_not_rate_limit) ... ok
+test_pagination_atomic (test_0410.GithubCache.test_pagination_atomic) ... ok
+test_rate_limit_stale_and_backoff (test_0410.GithubCache.test_rate_limit_stale_and_backoff) ... ok
+test_root_owned_cache_repaired (test_0411.CachePermissions.test_root_owned_cache_repaired) ... ok
+test_symlink_refused (test_0411.CachePermissions.test_symlink_refused) ... ok
+test_independent_insertions (test_0412.ComposePortTests.test_independent_insertions) ... ok
+test_preflight_preserves_conflict_report (test_0412.ComposePortTests.test_preflight_preserves_conflict_report) ... ok
+test_preflight_validates_staged_zip_and_keeps_live_unchanged (test_0412.ComposePortTests.test_preflight_validates_staged_zip_and_keeps_live_unchanged) ... Semantic Compose merge verified: docker-compose.yml
+Source checksums valid for 2 used files.
+Source checksums valid for 2 used files.
+Semantic Compose merge verified: docker-compose.yml
+Pre-installation Compose merge check passed.
+ok
+test_real_port_conflict (test_0412.ComposePortTests.test_real_port_conflict) ... ok
+test_updater_env_report (test_0412.ComposePortTests.test_updater_env_report) ... ok
+test_no_raw_input_api (test_0413.DecisionTests.test_no_raw_input_api) ... ok
+test_pending_decision_survives_polling (test_0413.DecisionTests.test_pending_decision_survives_polling) ... Malcolm configuration variable comparison — 2026-12-02T18:05:31.299808
+
+Old: /tmp/tmpwbpo4bn3/old
+New: /tmp/tmpwbpo4bn3/new
+
+Added (0):
+
+Removed (0):
+
+Moved (0):
+
+Updater-owned variables (excluded from upstream comparison; 1):
+  = TLS_KEY [config/updater-host.env]
+
+Existing variable values are deliberately omitted.
+
+Report saved as /tmp/tmpwbpo4bn3/report
+Operator decision required: Select sensors
+ok
+test_symlink_question_rejected (test_0413.DecisionTests.test_symlink_question_rejected) ... ok
+test_validate_only_structured_answers (test_0413.DecisionTests.test_validate_only_structured_answers) ... ok
+test_only_updater_files_repaired (test_0413.PermissionTests.test_only_updater_files_repaired) ... ok
+test_symlink_rejected (test_0413.PermissionTests.test_symlink_rejected) ... ok
+test_budget (test_0413.RuntimeTests.test_budget) ... ok
+test_correct_runtime (test_0413.RuntimeTests.test_correct_runtime) ... ok
+test_missing_and_duplicate (test_0413.RuntimeTests.test_missing_and_duplicate) ... ok
+test_no_healthcheck (test_0413.RuntimeTests.test_no_healthcheck) ... ok
+test_profile_and_replicas (test_0413.RuntimeTests.test_profile_and_replicas) ... ok
+test_quiet_start (test_0413.RuntimeTests.test_quiet_start) ... ok
+test_report_and_health_progress (test_0413.RuntimeTests.test_report_and_health_progress) ... VERIFYING SERVICES (0/1)
+RUNTIME VERIFIED (1/1)
+ok
+test_starting_and_stopped (test_0413.RuntimeTests.test_starting_and_stopped) ... ok
+test_target_mismatch (test_0413.RuntimeTests.test_target_mismatch) ... ok
+test_timeout_checkpoint (test_0413.RuntimeTests.test_timeout_checkpoint) ... VERIFYING SERVICES (0/1)
+ok
+test_wrong_digest_rejected (test_0413.RuntimeTests.test_wrong_digest_rejected) ... ok
+test_english_integrity_audit (test_0414.EnglishAndNames.test_english_integrity_audit) ... ok
+test_english_integrity_selection (test_0414.EnglishAndNames.test_english_integrity_selection) ... ok
+test_hedgehog_has_no_content_service (test_0414.EnglishAndNames.test_hedgehog_has_no_content_service) ... ok
+test_host_override_retains_primary_service_name (test_0414.EnglishAndNames.test_host_override_retains_primary_service_name) ... ok
+test_image_archive_tag_and_original_digests (test_0414.EnglishAndNames.test_image_archive_tag_and_original_digests) ... ok
+test_primary_name_and_tag_in_both_profiles (test_0414.EnglishAndNames.test_primary_name_and_tag_in_both_profiles) ... ok
+test_corrupted_xz_rejected (test_0415.CompressionTests.test_corrupted_xz_rejected) ... xz: /tmp/tmp7nbvf2xv/archive.tar.xz: Unexpected end of input
+ok
+test_custom_resource_bounds (test_0415.CompressionTests.test_custom_resource_bounds) ... ok
+test_full_archive_integrity (test_0415.CompressionTests.test_full_archive_integrity) ... ok
+test_metrics_and_api (test_0415.CompressionTests.test_metrics_and_api) ... ok
+test_no_symlinks (test_0415.CompressionTests.test_no_symlinks) ... ok
+test_presets (test_0415.CompressionTests.test_presets) ... ok
+test_producer_failure_and_capacity_failure (test_0415.CompressionTests.test_producer_failure_and_capacity_failure) ... ok
+test_real_stream_roundtrip (test_0415.CompressionTests.test_real_stream_roundtrip) ... ok
+test_root_config_persistence (test_0415.CompressionTests.test_root_config_persistence) ... ok
+test_validation (test_0415.CompressionTests.test_validation) ... ok
+test_xz_environment_sanitized (test_0415.CompressionTests.test_xz_environment_sanitized) ... ok
+test_restore_supported_only (test_0417.EnvPreservation.test_restore_supported_only) ... Integrity decision recorded in integrity-control.log: full.
+WARNING: corrupted or tampered update files will not be detected.
+Compression integrity verification passed.
+Docker archive layout valid: Docker archive.
+Full Docker tar validation passed.
+Supported ENV preservation: 1 assignments restored; values withheld. Report: /tmp/tmp4hp6o8v1/audit/supported-env-restoration.txt
+ok
+test_cross_fd_transfer_lock (test_0417.GuardTests.test_cross_fd_transfer_lock) ... ok
+test_lifecycle_project_isolation (test_0417.GuardTests.test_lifecycle_project_isolation) ... ok
+test_lifecycle_rejects_restarted_updater (test_0417.GuardTests.test_lifecycle_rejects_restarted_updater) ... ok
+test_symlink_lock_rejected (test_0417.GuardTests.test_symlink_lock_rejected) ... ok
+test_content_removed (test_0417.ManagementTests.test_content_removed) ... ok
+test_unix_socket_and_authentication (test_0417.ManagementTests.test_unix_socket_and_authentication) ... ok
+test_api_command_and_local_restart (test_0417.SemanticTests.test_api_command_and_local_restart) ... ok
+test_both_edit_same_mount_blocked (test_0417.SemanticTests.test_both_edit_same_mount_blocked) ... ok
+test_compose_post_migration_check (test_0417.SemanticTests.test_compose_post_migration_check) ... Reviewed Compose settings retained: PASS
+ok
+test_duplicate_key_rejected (test_0417.SemanticTests.test_duplicate_key_rejected) ... ok
+test_keyed_ports_and_mounts (test_0417.SemanticTests.test_keyed_ports_and_mounts) ... ok
+test_removed_changed_service_blocked (test_0417.SemanticTests.test_removed_changed_service_blocked) ... ok
+test_secret_values_redacted (test_0417.SemanticTests.test_secret_values_redacted) ... ok
+test_staged_validation_blocks (test_0417.SemanticTests.test_staged_validation_blocks) ... ok
+test_failed_reads_not_cached (test_0418.CacheTests.test_failed_reads_not_cached) ... ok
+test_idle_active_ttl (test_0418.CacheTests.test_idle_active_ttl) ... ok
+test_mutation_invalidates_even_on_error (test_0418.CacheTests.test_mutation_invalidates_even_on_error) ... ok
+test_targets_cached_and_input_not_cached (test_0418.CacheTests.test_targets_cached_and_input_not_cached) ... ok
+test_long_form_bindings_migrate (test_0418.MountMigrationTests.test_long_form_bindings_migrate) ... ok
+test_probe_uses_worker_group (test_0418.MountMigrationTests.test_probe_uses_worker_group) ... ok
+test_custom_nginx_mount_blocks (test_0418.ProxyTests.test_custom_nginx_mount_blocks) ... ok
+test_live_config_is_atomic_and_refuses_symlink (test_0418.ProxyTests.test_live_config_is_atomic_and_refuses_symlink) ... ok
+test_mounts_idempotent_and_preserve_local (test_0418.ProxyTests.test_mounts_idempotent_and_preserve_local) ... ok
+test_no_route_for_standalone (test_0418.ProxyTests.test_no_route_for_standalone) ... ok
+test_no_tcp_listener_in_service (test_0418.ProxyTests.test_no_tcp_listener_in_service) ... ok
+test_partial_managed_mount_blocks (test_0418.ProxyTests.test_partial_managed_mount_blocks) ... ok
+test_prepare_reads_target_image_without_live_changes (test_0418.ProxyTests.test_prepare_reads_target_image_without_live_changes) ... ok
+test_single_route_retains_auth_and_uses_unix (test_0418.ProxyTests.test_single_route_retains_auth_and_uses_unix) ... ok
+test_unknown_nginx_template_or_auth_blocks (test_0418.ProxyTests.test_unknown_nginx_template_or_auth_blocks) ... ok
+test_https_reverse_proxy_over_unix_with_both_auth_layers (test_0418.RealNginxTests.test_https_reverse_proxy_over_unix_with_both_auth_layers) ... ok
+test_session_unlimited (test_046.AuthTests.test_session_unlimited) ... ok
+test_conflict_does_not_modify_live_compose (test_046.ComposeTests.test_conflict_does_not_modify_live_compose) ... ok
+test_legacy_updater_mounts_migrated_to_target (test_046.ComposeTests.test_legacy_updater_mounts_migrated_to_target) ... ok
+test_2609_both_profiles (test_046.ReleaseTests.test_2609_both_profiles) ... ok
+test_embedded_actual_2610 (test_046.ReleaseTests.test_embedded_actual_2610) ... ok
+test_incomplete_and_ambiguous_rejected (test_046.ReleaseTests.test_incomplete_and_ambiguous_rejected) ... ok
+test_join_and_integrity (test_046.ReleaseTests.test_join_and_integrity) ... ok
+test_legacy_hedgehog_alias (test_046.ReleaseTests.test_legacy_hedgehog_alias) ... ok
+test_numeric_sort (test_046.ReleaseTests.test_numeric_sort) ... ok
+test_sha_missing_rejected (test_046.ReleaseTests.test_sha_missing_rejected) ... ok
+test_active_protection (test_046.StorageTests.test_active_protection) ... ok
+test_archive_removal_preserves_backup_and_symlink (test_046.StorageTests.test_archive_removal_preserves_backup_and_symlink) ... ok
+test_cache_inventory_deduplicates_hardlinks_and_excludes_backups (test_046.StorageTests.test_cache_inventory_deduplicates_hardlinks_and_excludes_backups) ... ok
+test_missing_mount_rejected (test_046.StorageTests.test_missing_mount_rejected) ... ok
+test_runtime_preflight_blocks_before_stop (test_046.StorageTests.test_runtime_preflight_blocks_before_stop) ... ok
+test_ambiguous_not_fallback (test_047.FallbackTests.test_ambiguous_not_fallback) ... ok
+test_capacity_gate (test_047.FallbackTests.test_capacity_gate) ... ok
+test_fleet_generated_plan_and_manifest (test_047.FallbackTests.test_fleet_generated_plan_and_manifest) ... ok
+test_missing_assets_fallback_only_online (test_047.FallbackTests.test_missing_assets_fallback_only_online) ... ok
+test_registry_platform_and_digest (test_047.FallbackTests.test_registry_platform_and_digest) ... ok
+test_saved_manifest_binding (test_047.FallbackTests.test_saved_manifest_binding) ... ok
+test_wrong_registry_or_version (test_047.FallbackTests.test_wrong_registry_or_version) ... ok
+test_classic (test_048.DigestCompatibility.test_classic) ... ok
+test_index_not_manifest (test_048.DigestCompatibility.test_index_not_manifest) ... ok
+test_missing_descriptor (test_048.DigestCompatibility.test_missing_descriptor) ... ok
+test_oci_manifest (test_048.DigestCompatibility.test_oci_manifest) ... ok
+test_reported_docker_29 (test_048.DigestCompatibility.test_reported_docker_29) ... ok
+test_wrong_descriptor (test_048.DigestCompatibility.test_wrong_descriptor) ... ok
+test_wrong_platform (test_048.DigestCompatibility.test_wrong_platform) ... ok
+test_wrong_repository (test_048.DigestCompatibility.test_wrong_repository) ... ok
+test_changed (test_049.ReleaseState.test_changed) ... ok
+test_deleted (test_049.ReleaseState.test_deleted) ... ok
+test_failure (test_049.ReleaseState.test_failure) ... ok
+test_interrupted (test_049.ReleaseState.test_interrupted) ... ok
+test_legacy (test_049.ReleaseState.test_legacy) ... ok
+test_progress (test_049.ReleaseState.test_progress) ... ok
+test_ready_persistent (test_049.ReleaseState.test_ready_persistent) ... ok
+test_current_config_no_scan (test_proxy_hotfix2.LegacyTests.test_current_config_no_scan) ... ok
+test_custom_legacy_rejected (test_proxy_hotfix2.LegacyTests.test_custom_legacy_rejected) ... ok
+test_exact_legacy_regenerates_current (test_proxy_hotfix2.LegacyTests.test_exact_legacy_regenerates_current) ... ok
+test_image_read_never_pulls (test_proxy_hotfix2.LegacyTests.test_image_read_never_pulls) ... ok
+test_new_mount_not_legacy (test_proxy_hotfix2.LegacyTests.test_new_mount_not_legacy) ... ok
+test_no_older_image_rejected (test_proxy_hotfix2.LegacyTests.test_no_older_image_rejected) ... ok
+test_writable_or_wrong_mount_rejected (test_proxy_hotfix2.LegacyTests.test_writable_or_wrong_mount_rejected) ... ok
+test_wrong_auth_rejected (test_proxy_hotfix2.LegacyTests.test_wrong_auth_rejected) ... ok
+test_both_profiles_reach_key_creation (test_setup_hotfix.SetupBootstrapTests.test_both_profiles_reach_key_creation) ... /usr/lib/python3.13/traceback.py:269: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpg8t01nzn/state/host/private/lock' mode='a' encoding='utf-8'>
+  tb.tb_frame.clear()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/traceback.py:269: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpq_2e5_n0/state/client/private/lock' mode='a' encoding='utf-8'>
+  tb.tb_frame.clear()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_hostname_validation (test_setup_hotfix.SetupBootstrapTests.test_hostname_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 127 tests in 2.304s
+
+OK
+Management nginx worker socket: PASS
+Semantic Compose merge verified: docker-compose.yml
+/tmp/tmplq6_susb: 30.0 GiB free, estimated requirement 60.0 GiB (including reserve)
+/tmp/tmplq6_susb: 130.0 GiB free, estimated requirement 60.0 GiB (including reserve)
+Recognized exact legacy updater nginx template from ghcr.io/idaholab/malcolm/nginx-proxy:26.06.1; regenerating from current image.

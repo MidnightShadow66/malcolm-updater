@@ -1,0 +1,24 @@
+# Management backend behind Malcolm's nginx (Unix socket). Runs as the Malcolm installation user;
+# root-only work goes through malcolm-updater-priv. Rendered by install-web.sh (@...@ placeholders).
+[Unit]
+Description=Malcolm Updater management backend
+After=docker.service malcolm-updater-priv.service
+Wants=malcolm-updater-priv.service
+
+[Service]
+User=@USER@
+Group=@GROUP@
+SupplementaryGroups=@PROXY_GID@ docker
+ExecStart=/usr/bin/python3 -B /opt/malcolm-updater/scripts/webserver.py
+RuntimeDirectory=malcolm-updater-proxy
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target

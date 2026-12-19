@@ -1,0 +1,28 @@
+# Malcolm Updater
+
+Offline update management for [Malcolm](https://github.com/idaholab/Malcolm) and its Hedgehog sensors.
+
+- Updates Malcolm itself and distributes signed releases to Hedgehogs over mutual TLS (TCP 8448).
+- Separate operator approval for download and installation; SHA-256 verified before installation.
+- Per-Hedgehog or per-profile transfer windows, bandwidth and data limits.
+- Web UI behind Malcolm's nginx at `https://<malcolm>/updater/`.
+
+## Install
+
+Download `malcolm-updater-<version>-install.run` and its `.sha256` from the Releases page, then as root:
+
+    sha256sum -c malcolm-updater-<version>-install.run.sha256
+    bash malcolm-updater-<version>-install.run
+
+The same file installs and upgrades on Malcolm and on a Hedgehog that has joined. A new Hedgehog
+joins once with `--join /path/to/malcolm-profile.json` (downloaded from the UI).
+
+Details: `updater/README.md` and `updater/references/OPERATIONS.md`.
+
+## Status
+
+Tested on a test environment with Malcolm and two Hedgehogs. Provided as is, without warranty.
+
+## License
+
+Apache License 2.0. See `LICENSE` and `NOTICE`.

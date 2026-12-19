@@ -1,0 +1,18 @@
+PASS initial log follows bottom
+PASS reviewing earlier log preserves scroll offset
+PASS unchanged log not rewritten
+PASS new output follows bottom
+PASS clipboard contains entire available log
+PASS legacy clipboard fallback
+PASS manual selection fallback
+PASS empty or revoked log clears copy access
+PASS fixed-height scrollable markup and CSS
+PASS persisted theme restored
+PASS theme change and invalid fallback
+PASS compression toggle and lazy refresh
+PASS compact markup, theme styles, no detection content
+PASS idle polling 30s
+PASS active polling 5s
+PASS reconnect polling 5s
+PASS pending question polling 5s
+PASS reschedule on activity

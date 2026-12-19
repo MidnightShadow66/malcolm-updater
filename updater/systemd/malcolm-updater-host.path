@@ -1,0 +1,10 @@
+# Starts malcolm-updater-host.service when the privileged helper queues a time setting change.
+# The queue file is in the helper's root-owned runtime directory.
+[Unit]
+Description=Malcolm Updater: watch for queued time settings
+
+[Path]
+PathChanged=/run/malcolm-updater-priv/host-request.json
+
+[Install]
+WantedBy=multi-user.target

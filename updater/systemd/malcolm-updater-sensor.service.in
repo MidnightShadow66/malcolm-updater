@@ -1,0 +1,19 @@
+# Hedgehog agent: enrollment pickup, status reports and approved installations. Runs as the
+# Hedgehog installation user (the installer runs as that user too); NTP changes go through
+# malcolm-updater-priv. Rendered by setup.py (@...@ placeholders).
+[Unit]
+Description=Malcolm Updater Hedgehog agent
+After=docker.service network-online.target malcolm-updater-priv.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=@USER@
+Group=@GROUP@
+SupplementaryGroups=docker
+ExecStart=/usr/bin/python3 -B /opt/malcolm-updater/scripts/sensor_agent.py run
+TimeoutStartSec=4h
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+CapabilityBoundingSet=

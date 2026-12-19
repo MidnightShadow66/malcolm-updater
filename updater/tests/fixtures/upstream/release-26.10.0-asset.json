@@ -1,0 +1,199 @@
+{
+  "asset_url": "https://github.com/idaholab/Malcolm/releases/download/v26.10.0/malcolm-26.10.0-docker_install.zip",
+  "asset_sha256": "6eed0c78924658ebc430c19511166dde9a853e23f4730c80500b87f64941cc25",
+  "nested_archive": "malcolm_20261029_120008_36bb3a612.tar.gz",
+  "files": [
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/scripts/malcolm_utils.py",
+      "sha256": "ce1f23b3bcfdf7d7cf6b40c3dd34ae6b389e426e5ced366fc1d57dde11257775",
+      "size": 53215
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/scripts/malcolm_common.py",
+      "sha256": "eccd73ff15ac4ef9ca6eb68c55ecac0e66adf631d58b6c6cab77ce062a9de63a",
+      "size": 87037
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/scripts/control.py",
+      "sha256": "4b4d4be47a7a9a141171a7be4f2787e8ffc6b1d932311634d74430b8ec68249d",
+      "size": 174338
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/env-var-actions.yml",
+      "sha256": "077de9f43801fef0c95904126634be84ad8c2667a72b3de5c98c97e4c0f03311",
+      "size": 10127
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/zeek.env.example",
+      "sha256": "a287fd1132bfabe1d624e1c4e333bd938a453be1baceb2aac61667c27480378c",
+      "size": 3565
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/zeek-offline.env.example",
+      "sha256": "fff78c49807a9cc58724243bd4d68c20e5f41c8f5188c12da18dfb21561f3978",
+      "size": 1111
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/zeek-live.env.example",
+      "sha256": "20caa5f40757238c9da09dfcf7d1a7ae89f6f7b108a9938a8a0d15411decd965",
+      "size": 621
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/valkey.env.example",
+      "sha256": "30085fd08bbfffeb5e6bef7f2a8a309ce4049a00aea66d67e71a49da7f740b3c",
+      "size": 622
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/upload-common.env.example",
+      "sha256": "ebd2242f495c4417d23acfa894f3e6bff9733229f4ea195ed920f7204f7d536f",
+      "size": 1247
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/suricata.env.example",
+      "sha256": "5f445b5241e262602041d8d561da0149c12bada1722d8f5fef9ef468c64018c5",
+      "size": 1951
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/suricata-offline.env.example",
+      "sha256": "933eb90059a5181ff70825b0217f95a7c958ad89eba5fc872aab3fb86585f6d3",
+      "size": 643
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/suricata-live.env.example",
+      "sha256": "3a9d0a70113fa2486b4fe9b8ebd82ec752c04e277d0b288fae7397a67f3e5249",
+      "size": 544
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/ssl.env.example",
+      "sha256": "1fd3dae9cf68168b9eff507fc74563ed78acfcf20a916db5faa3b969de912546",
+      "size": 203
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/process.env.example",
+      "sha256": "01dd512c600d2b40a0d5c597d2446af46d54af49fbf3f4aba5b9dc468ebbfa40",
+      "size": 475
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/postgres.env.example",
+      "sha256": "2670568809ccc0d0b10b657c62d307f0aafb571a97e2c385c74c9476a36ada12",
+      "size": 359
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/pipeline.env.example",
+      "sha256": "3099be11d02f317f145712217009a2dbe2bf89c6ee5556fd777d120b9821d282",
+      "size": 1197
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/pcap-capture.env.example",
+      "sha256": "649957be4d6e5d420c7c7fa6864723aac3cfab9623bccbb0768cc1e346514d77",
+      "size": 1454
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/opensearch.env.example",
+      "sha256": "78fcfd01ceaa9ddf52930acc751fe4cc71f461b0f93e2d2b08bc0bc807f387ee",
+      "size": 6630
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/nginx.env.example",
+      "sha256": "6a23597dea365d1558c5a6ab0a2682c3f0bbac6a7badbaa266cff5771b7f4755",
+      "size": 2125
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/netbox.env.example",
+      "sha256": "86ac586a4caabbad8bd1d0a126eddd5573a4825441703695fd6168d4b8598328",
+      "size": 2542
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/netbox-secret.env.example",
+      "sha256": "8824a18d8630c63181bc88370f69e7be1caec88503321e5ff6c74422baa8a39d",
+      "size": 348
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/netbox-common.env.example",
+      "sha256": "2c527180502cc76258c17b089ccbd3a2f9df3193136c1e6185ae2146b79e4346",
+      "size": 2183
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/lookup-common.env.example",
+      "sha256": "f50a1b3b74554d45cfe15aadac689d301489d7813312aab4cf616662fd7bc75e",
+      "size": 877
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/logstash.env.example",
+      "sha256": "3afee92d87dd2fa9a4f7926d025252f35e5ff1c4778a9012ef3898ca6a08fc6d",
+      "size": 1898
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/logstash-secret.env.example",
+      "sha256": "de46c425df077c0431eba281ecd0470e4b58b17864aba7bb770289182bcac872",
+      "size": 88
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/keycloak.env.example",
+      "sha256": "aa14c8878e8b0618933e5a1b0ada0686c0ea2635d1ba0416fc5fa44668cf2606",
+      "size": 806
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/filescan.env.example",
+      "sha256": "a71792678a461f0fdc1c6467477caac690fd034c6e157491d976550dc6c767bc",
+      "size": 955
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/filescan-secret.env.example",
+      "sha256": "9b94c187542341926a4b752e4bb2ded403e9966fda06068433dfc0c8143d8307",
+      "size": 261
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/filebeat.env.example",
+      "sha256": "a1ad2d94bb4035c8168430ee1cba5b929c35b7067014c27f522751158cabd68d",
+      "size": 3200
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/dashboards.env.example",
+      "sha256": "aea67994684eec3e928abdfb79b140e923997172a4693a0d7ad0cbb74e0427be",
+      "size": 1110
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/dashboards-helper.env.example",
+      "sha256": "79756c938e80d9a64922a7740886fc41e073406346e25d247fa4cfb125170fec",
+      "size": 1736
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/beats-common.env.example",
+      "sha256": "cf991266162d122477e1d5886d10f003a9b49cef9e4ae44347146f005b36ae33",
+      "size": 318
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/auth.env.example",
+      "sha256": "31e78c25e4169cbbd331b273d5d8ca6b19f43a0f342941fd4b2f52fefeb5486a",
+      "size": 218
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/auth-common.env.example",
+      "sha256": "47cc003b0d82552a76bc032c1f537829552a047484af53b08723ee31f4ca8b0b",
+      "size": 4867
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/arkime.env.example",
+      "sha256": "2ff17c75fe476aa9efb958e559ac0674d1c3480f9bae0dbaf0bd2377e5be9e90",
+      "size": 1758
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/arkime-secret.env.example",
+      "sha256": "de2d4128f77dd27eca0664ad5bff7fb02b39181341902bdfe0f947e248160e78",
+      "size": 951
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/arkime-offline.env.example",
+      "sha256": "321ddd5dc49d0d604036bc854d2c739dc43ec46cb02e694bb9c31dc8f1dcc883",
+      "size": 879
+    },
+    {
+      "path": "./malcolm_20261029_120008_36bb3a612/config/arkime-live.env.example",
+      "sha256": "8afb631f8ef03a18373f533b4ecf6bae27e8cad059da806c0fa3d94103742e84",
+      "size": 786
+    }
+  ],
+  "tag_fixture_comparison": "All 38 configuration templates, rules and native migration source files match v26.10.0 fixtures byte for byte.",
+  "simulation": "Source v26.08.0 defaults -> actual release v26.10.0: 34 ENV files, empty legacy PIN, second native pass unchanged."
+}

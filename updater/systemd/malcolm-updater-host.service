@@ -1,0 +1,9 @@
+# Applies time settings queued by the privileged helper (scripts/ntp.py): the time zone and enabling
+# and restarting ntpsec. Started only by malcolm-updater-host.path. It runs unconfined because systemd
+# and timedated require CAP_SYS_ADMIN of root D-Bus callers, which the helper deliberately lacks.
+[Unit]
+Description=Malcolm Updater: apply queued time settings
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -E -s -B /opt/malcolm-updater/scripts/ntp.py /run/malcolm-updater-priv/host-request.json

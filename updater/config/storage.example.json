@@ -1,0 +1,5 @@
+{
+  "cache_root": "/home/malcolm/.local/share/malcolm-updater/releases",
+  "required_mount": null,
+  "retain_updates": 3
+}

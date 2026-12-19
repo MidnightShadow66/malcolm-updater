@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+# Malcolm Updater @VERSION@: one self-extracting installer for Malcolm and Hedgehog. Run as root (su -).
+#
+#   bash malcolm-updater-@VERSION@-install.run [--ntp SERVERS] [--ntp-replace] [--timezone ZONE]
+#       Installs or upgrades the updater. The host's role comes from config/process.env under
+#       /home/malcolm/Malcolm or /home/sensor/Malcolm (or --root DIR). On a Hedgehog this upgrades an
+#       updater that has joined Malcolm.
+#   bash malcolm-updater-@VERSION@-install.run --join PROFILE
+#       First installation on a new Hedgehog: joins Malcolm with its trust profile
+#       (--enroll-profile is the earlier name of --join).
+#   bash malcolm-updater-@VERSION@-install.run --verify-only
+#       Checks this file only.
+#
+# The package after the marker line is checked against the SHA-256 below, then against its own
+# SHA256SUMS, before anything is changed. No backup is made; the state in /var/lib/malcolm-updater stays.
+# Generated from updater/install-run.sh.in by the package build; @VERSION@ and @SHA256@ are filled in.
+set -euo pipefail
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+umask 077
+
+usage() {
+  printf 'Usage: %s [--root DIR] [--ntp SERVERS] [--ntp-replace] [--timezone ZONE] | --join PROFILE | --verify-only\n' "$0" >&2
+  exit 2
+}
+verify_only=false
+join_profile=
+root=
+options=()  # passed on to install.sh (setup.py)
+while (( $# )); do
+  case "$1" in
+    --verify-only) verify_only=true ;;
+    --join|--enroll-profile) (( $# >= 2 )) || usage; join_profile=$(realpath -- "$2"); test -r "$join_profile"; shift ;;
+    --root) (( $# >= 2 )) || usage; root=$2; shift ;;
+    --ntp|--timezone) (( $# >= 2 )) || usage; options+=("$1" "$2"); shift ;;
+    --ntp-replace) options+=("$1") ;;
+    *) usage ;;
+  esac
+  shift
+done
+
+installer=$(realpath -- "$0")
+payload_line=$(LC_ALL=C awk '$0 == "__MALCOLM_UPDATER_ARCHIVE__" { print NR + 1; exit }' "$installer")
+test -n "$payload_line"
+stage=$(mktemp -d)
+trap 'rm -rf -- "$stage"' EXIT
+tail -n "+$payload_line" -- "$installer" > "$stage/package.tar.gz"
+(
+  cd -- "$stage"
+  printf '%s  package.tar.gz\n' @SHA256@ | sha256sum -c -
+)
+mkdir "$stage/package"
+tar --no-same-owner -xpf "$stage/package.tar.gz" -C "$stage/package"
+(cd -- "$stage/package" && sha256sum --quiet -c SHA256SUMS)
+test "$(cat "$stage/package/VERSION")" = @VERSION@
+if "$verify_only"; then
+  printf 'Malcolm Updater @VERSION@ package verified.\n'
+  exit 0
+fi
+
+if (( EUID != 0 )); then
+  printf 'Run this installer as root (su -).\n' >&2
+  exit 1
+fi
+
+# Role: the Malcolm installation on this host and its profile.
+if [[ -z "$root" ]]; then
+  found=()
+  for candidate in /home/malcolm/Malcolm /home/sensor/Malcolm; do
+    [[ -f "$candidate/config/process.env" ]] && found+=("$candidate")
+  done
+  if (( ${#found[@]} != 1 )); then
+    printf 'Found %s Malcolm installations under /home/malcolm and /home/sensor; name it with --root DIR.\n' "${#found[@]}" >&2
+    exit 1
+  fi
+  root=${found[0]}
+fi
+role=$(sed -n 's/^MALCOLM_PROFILE=//p' "$root/config/process.env")
+case "$role" in
+  malcolm)
+    [[ -z "$join_profile" ]] || { printf -- '--join is for a Hedgehog; %s is Malcolm.\n' "$root" >&2; exit 1; } ;;
+  hedgehog)
+    if [[ -n "$join_profile" ]]; then
+      (( ${#options[@]} == 0 )) || { printf -- 'Hedgehogs get NTP from Malcolm; --join takes no other options.\n' >&2; exit 1; }
+    elif [[ -f /var/lib/malcolm-updater/client/private/enrollment.json && ! -f "$root/config/updater-client.env" ]]; then
+      # Joining started but not finished (not approved yet, or the agent could not finish it): update the
+      # package; the agent of this version finishes joining in its next cycle. No new request is made.
+      printf 'This Hedgehog is still joining; its agent finishes that after the update.\n'
+    elif [[ ! -f "$root/config/updater-client.env" ]]; then
+      printf 'This Hedgehog has not joined Malcolm yet. Run: bash %s --join /tmp/malcolm-profile.json\n' "$0" >&2
+      exit 1
+    fi ;;
+  *) printf 'No MALCOLM_PROFILE in %s/config/process.env.\n' "$root" >&2; exit 1 ;;
+esac
+
+target=/opt/malcolm-updater
+install -d -m 0755 "$target"
+tar --no-same-owner -xpf "$stage/package.tar.gz" -C "$target"
+cd -- "$target"
+if [[ -n "$join_profile" ]]; then
+  ./install.sh --join "$join_profile"
+else
+  ./install.sh --root "$root" "${options[@]}"
+  if [[ "$role" == malcolm ]]; then
+    ./install-web.sh
+  fi
+fi
+printf 'Malcolm Updater %s installed on %s (%s).\n' "$(cat VERSION)" "$(hostname)" "$role"
+exit 0
+# The archive follows the marker; bash never reads past exit 0.
+# shellcheck disable=SC2317
+__MALCOLM_UPDATER_ARCHIVE__

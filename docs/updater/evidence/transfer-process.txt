@@ -1,0 +1,17 @@
+test_active_chunk_prevents_catalogue_deletion (__main__.TransferTest.test_active_chunk_prevents_catalogue_deletion) ... ok
+test_approval_expiry (__main__.TransferTest.test_approval_expiry) ... ok
+test_certificate_binding_and_request_scope (__main__.TransferTest.test_certificate_binding_and_request_scope) ... ok
+test_corruption_rejected (__main__.TransferTest.test_corruption_rejected) ... ok
+test_downgrade_rejected (__main__.TransferTest.test_downgrade_rejected) ... ok
+test_manifest_signature_rejected (__main__.TransferTest.test_manifest_signature_rejected) ... ok
+test_missing_or_invalid_malcolm_profile (__main__.TransferTest.test_missing_or_invalid_malcolm_profile) ... ok
+test_preflight_classifies_patched_images_and_checks_disk (__main__.TransferTest.test_preflight_classifies_patched_images_and_checks_disk) ... ok
+test_quota_period_rollover (__main__.TransferTest.test_quota_period_rollover) ... ok
+test_rate_256_kbit (__main__.TransferTest.test_rate_256_kbit) ... ok
+test_resume_and_quota_after_restart (__main__.TransferTest.test_resume_and_quota_after_restart) ... ok
+test_staging_receipt_is_bound_to_sensor_and_download (__main__.TransferTest.test_staging_receipt_is_bound_to_sensor_and_download) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 34.842s
+
+OK

@@ -1,0 +1,9 @@
+# Development-only overlay; pass after malcolm.yml or hedgehog.yml from the source tree.
+services:
+  updater:
+    build:
+      context: ../..
+      dockerfile: Dockerfiles/updater.Dockerfile
+      target: runtime
+      args:
+        RUST_BASE: ${RUST_BASE:?Set reviewed digest-pinned Rust base image}

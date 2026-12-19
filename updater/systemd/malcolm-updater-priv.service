@@ -1,0 +1,25 @@
+# Privileged helper: UFW rules for the updater ports, ntpsec block, time zone and optional traffic
+# shaping. The only updater process running as root; it accepts requests from root and the
+# installation user only (SO_PEERCRED) and validates every argument. See scripts/privhelper.py.
+[Unit]
+Description=Malcolm Updater privileged helper
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 -E -s -B /opt/malcolm-updater/scripts/privhelper.py
+RuntimeDirectory=malcolm-updater-priv
+# Traversable for the installation user; the socket itself (0660, root:<user group>) is the access gate.
+RuntimeDirectoryMode=0755
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=full
+ReadWritePaths=/etc/ufw /etc/ntpsec
+ProtectKernelModules=yes
+ProtectKernelTunables=no
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW CAP_CHOWN CAP_FOWNER CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH
+RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET
+
+[Install]
+WantedBy=multi-user.target

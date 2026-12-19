@@ -1,0 +1,11 @@
+[Unit]
+Description=Poll Malcolm for Hedgehog management
+
+[Timer]
+OnBootSec=20s
+OnUnitInactiveSec=45s
+RandomizedDelaySec=15s
+Unit=malcolm-updater-sensor.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,10 @@
+{
+  "tag_name": "v26.06.1",
+  "assets": [
+    {
+      "name": "malcolm-26.06.1-docker_install.zip",
+      "size": 505828,
+      "digest": "sha256:1a04eda7b11f3bf6193a1103377f80a5d9c6ea144153c7befa72db75018b6f39"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+target/
+dist/
+*.run
+*.run.sha256
+*.tar.gz
+.venv/
+__pycache__/

@@ -1,0 +1,31 @@
+services:
+  updater:
+    container_name: malcolm-updater-1
+    image: ${UPDATER_IMAGE:-malcolm-updater:0.9.0-local}
+    env_file:
+      - ${UPDATER_CONFIG_DIR:-../config}/updater-host.env
+      - ${UPDATER_CONFIG_DIR:-../config}/process.env
+    environment:
+      UPDATER_RECEIPTS: /receipts
+    # Host network: the sender sees each sensor's real address, its socket options (low-priority
+    # congestion control, DSCP) apply to the link towards the sensor, and UFW filters TCP 8448
+    # directly (Docker runs with iptables disabled on Malcolm). Listen address: UPDATER_LISTEN.
+    network_mode: host
+    # The installation user (PUID:PGID), so files on the host keep Malcolm's ownership.
+    user: "${UPDATER_UID:-1000}:${UPDATER_GID:-1000}"
+    volumes:
+      - /var/lib/malcolm-updater/host/tls:/tls:ro
+      - /var/lib/malcolm-updater/host/catalog:/data:ro
+      - /var/lib/malcolm-updater/host/receipts:/receipts:rw
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpu_shares: 2048
+    mem_limit: 768m
+    pids_limit: 320  # one thread per connection (polls, reports, up to max_transfers transfers)
+    logging:
+      driver: local
+      options:
+        max-size: "20m"
+        max-file: "5"
+    restart: unless-stopped
