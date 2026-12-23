@@ -520,7 +520,8 @@ and do not edit Navigation.
 ## Online and offline releases
 
 Online: select GitHub, click Refresh Releases, then choose a target and prepare it.
-Offline: use `/home/malcolm/offline/<target-version>/` for each release. Include
+Offline (step by step in section 9.2 of `INSTALL.md`):
+use `/home/malcolm/offline/<target-version>/` for each release. Include
 the official target application ZIP, the applicable profile image archives or
 all their parts, the `docker_install.zip` for each target's running version and
 the corresponding GitHub Releases API responses named `release-<version>.json`.

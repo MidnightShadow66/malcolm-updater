@@ -417,13 +417,102 @@ Repeat step 8 for Hedgehog 2 (`hedgehog2.example.org`, `192.0.2.7`).
 1. Open the **Malcolm** tab.
 2. Under **Choose release**, pick the **Source**:
    - **GitHub (online)**: Malcolm downloads from the internet.
-   - **Local directory**: files you copied to `/home/malcolm/offline`.
+   - **Local directory**: files you copied to `/home/malcolm/offline`. See [9.2](#92-prepare-an-update-without-internet) for the files and the folder.
 3. Click **Refresh releases**.
 4. Pick the **Target release**.
 
 **What you should see:** the target version next to the current version at the top.
 
-### 9.2 Update Malcolm
+### 9.2 Prepare an update without internet
+
+For a site without internet, collect the release files on another computer and copy them to Malcolm. Each release has its own folder, named after the version to install: `/home/malcolm/offline/<target version>/`.
+
+#### Files in the folder
+
+This example updates from 26.09.0 to 26.10.0.
+
+```text
+/home/malcolm/offline/26.10.0/
+  malcolm-26.10.0-docker_install.zip
+  release-26.10.0.json
+  malcolm_..._images.tar.xz.01, .02, ...
+  hedgehog_..._images.tar.xz.01, .02, ...
+  malcolm-26.09.0-docker_install.zip
+  release-26.09.0.json
+```
+
+| File | Purpose |
+| --- | --- |
+| `malcolm-<target>-docker_install.zip` | The new release. Without it, the version does not appear in the web UI. |
+| `release-<target>.json` | The GitHub release data, with the size and SHA-256 of every file |
+| `malcolm_..._images.tar.xz.NN` | Container images to update Malcolm; all parts are needed |
+| `hedgehog_..._images.tar.xz.NN` | Container images to update Hedgehogs; all parts are needed |
+| `malcolm-<current>-docker_install.zip` and `release-<current>.json` | The version that runs now, used to carry the existing configuration over to the new release |
+
+- Keep the file names as published on GitHub, and do not join the parts.
+- Use the amd64 files, without `.arm64` in the name. The `.sha` files are not needed.
+- Add the two files of the current version for every version in use. A Hedgehog may run a different version than Malcolm.
+- Versions in between are not needed.
+
+#### Steps
+
+1. On a Linux computer with internet, download the files. The script collects everything listed above and checks each SHA-256:
+
+   ```bash
+   git clone https://github.com/MidnightShadow66/malcolm-updater.git
+   cd malcolm-updater/updater
+   python3 scripts/offline-download.py ./26.10.0 --release 26.10.0 --baseline 26.09.0
+   ```
+
+   The options are explained under [The download script](#the-download-script).
+
+2. Copy the folder to Malcolm as the user `malcolm`:
+
+   ```bash
+   ssh malcolm@malcolm.example.org mkdir -p /home/malcolm/offline
+   scp -r ./26.10.0 malcolm@malcolm.example.org:/home/malcolm/offline/
+   ```
+
+   With a USB drive, copy the folder to the same place and make sure the user `malcolm` can read it.
+
+3. In the web UI, open the **Malcolm** tab and set **Source** to **Local directory**. Keep the release directory at `/home/malcolm/offline`, without the version.
+
+4. Click **Refresh releases**, choose the version and prepare it. From here the procedure is the same as with internet.
+
+The Hedgehogs need no files by hand; they receive the release from Malcolm.
+
+#### The download script
+
+`offline-download.py` is the recommended way to fill the folder. It needs Python 3, `curl` and an internet connection, and no root access.
+
+| Parameter | Meaning | Default |
+| --- | --- | --- |
+| `folder` | Folder to create; give it the name of the target version | Required |
+| `--release` | Version to install, for example `26.10.0` | `latest` |
+| `--baseline` | Version that runs now; repeat it when Malcolm and the Hedgehogs run different versions | None |
+| `--profile` | Which images to download: `malcolm`, `hedgehog` or `both` | `both` |
+
+Malcolm on 26.09.0 with some Hedgehogs still on 26.08.0:
+
+```bash
+python3 scripts/offline-download.py ./26.10.0 --release 26.10.0 --baseline 26.09.0 --baseline 26.08.0
+```
+
+Only Malcolm, without Hedgehog images:
+
+```bash
+python3 scripts/offline-download.py ./26.10.0 --release 26.10.0 --baseline 26.09.0 --profile malcolm
+```
+
+Always give `--baseline`: without it, the files of the current version are missing and the update cannot be prepared. If the download is interrupted, run the same command again. Files that are complete are checked and kept, and a partial file continues where it stopped.
+
+#### Check in advance
+
+- The release must include image archives on GitHub. When they are missing, an online Malcolm can fetch the images from the container registry, but an offline one cannot.
+- The Debian packages `bubblewrap`, `python3-dotenv` and `python3-ruamel.yaml` must be installed on Malcolm and on each Hedgehog, and `tmux` on Malcolm. Without internet, install them from local package files first.
+- The message `Official GitHub release JSON missing for <version>` means that `release-<version>.json` is not in the folder.
+
+### 9.3 Update Malcolm
 
 You have two ways.
 
@@ -448,14 +537,14 @@ Notes:
 
 **What you should see:** a progress log, and at the end the new version as current version.
 
-### 9.3 Prepare a Hedgehog release
+### 9.4 Prepare a Hedgehog release
 
 1. On the **Malcolm** tab, pick the Hedgehog version as **Target release**.
 2. Click **Prepare Hedgehog Release**.
 
 **What you should see:** the job ends without error. The release can now be chosen on the **Hedgehogs** tab.
 
-### 9.4 Update Hedgehogs
+### 9.5 Update Hedgehogs
 
 1. Open the **Hedgehogs** tab.
 2. Pick the **Target release** at the top.
