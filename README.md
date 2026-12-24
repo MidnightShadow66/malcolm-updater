@@ -19,7 +19,7 @@ joins once with `--join /path/to/malcolm-profile.json` (downloaded from the UI).
 
 ## Documentation
 
-- [How it works, and why I made it](docs/how-it-works.md): start here for an overview.
+- [How it works](docs/how-it-works.md): why the updater was made and what it does. Start here for an overview.
 - [Installation guide](INSTALL.md): step by step, from installing to updating.
 - [Updating without internet](INSTALL.md#92-prepare-an-update-without-internet): which files you need and where to put them.
 - [Operations guide](updater/references/OPERATIONS.md) and [functional overview](docs/updater/functional-overview.md): technical details.

@@ -1,56 +1,59 @@
-# How the Malcolm Updater works, and why I made it
+# How the Malcolm Updater works
 
-## Why I made this
+## Why it was made
 
-If you run Malcolm with Hedgehogs at a site without internet, you probably know the problem. Updating works, but it's a lot of handwork. You bring the files to every system and go through the procedure on each one. With one sensor that's fine. With a whole set of them in the field, it quickly becomes difficult.
+Malcolm and its Hedgehog sensors often run at sites without an internet connection. At those sites, the regular update procedure takes a lot of manual work: the release files have to be brought to every system, and each system is updated separately. For a single sensor this is manageable. For a larger number of sensors, spread over different locations, it quickly becomes difficult to keep everything up to date.
 
-That's where this tool came from. I wanted one way of updating that works for as many situations as possible:
+The sites also differ from each other. One Hedgehog is on the local network, another uses a mobile connection with a data limit, and a third may only have a satellite link. Maintenance is often allowed only at agreed times, and sensors in the field are not always reachable.
 
-- **No internet at the site.** You put the release files on Malcolm, and Malcolm passes them on to the Hedgehogs.
-- **Any kind of line.** The local network, a mobile connection with a data limit, or even a satellite link.
-- **Interruptions don't matter much.** A Hedgehog can be gone for a while. When it's back, it picks up where it left off.
+The Malcolm Updater was made to cover these situations with one method. It is based on four principles:
 
-You can use it to update just Malcolm, one Hedgehog, or a whole group of them. I made it with many Hedgehogs in the field in mind.
+- **No internet needed at the site.** The release files are placed on Malcolm, and Malcolm distributes them to the Hedgehogs.
+- **Suitable for different connections.** Updates can run over a local network, a mobile connection or a satellite link, each with its own speed and data limits.
+- **Respect for maintenance windows.** Downloading and installing each have their own permitted times.
+- **Resistant to interruptions.** A Hedgehog that has been offline continues where it stopped.
 
-This is about version 0.9.0. I kept it practical. If you want all the technical details, have a look at the [functional overview](updater/functional-overview.md).
+The updater can update only Malcolm, a single Hedgehog, or many Hedgehogs from one place. It is designed for larger numbers of Hedgehogs in the field.
 
-## Server and client in one
+This document describes version 0.9.0. The technical details are in the [functional overview](updater/functional-overview.md).
 
-It's a server and a client, but you only need one file. The installer looks at the profile that is running (`MALCOLM_PROFILE` in `config/process.env`) and knows what to do:
+## Server and client in one package
 
-- On **Malcolm** it becomes the server. It prepares the releases, keeps the rules for each Hedgehog, and gives you a web page at `/updater/`. Malcolm itself is updated from there too.
-- On a **Hedgehog** it becomes the client. It asks Malcolm if there is something to do, downloads it, checks it and installs it.
+The updater consists of a server and a client, delivered in one installation file. The installer reads the running profile (`MALCOLM_PROFILE` in `config/process.env`) and sets up the matching role:
 
-## The Hedgehog always asks
+- On **Malcolm** it installs the server. The server prepares the releases, stores the rules for each Hedgehog and provides a web page at `/updater/`. Updates of Malcolm itself are also started there.
+- On a **Hedgehog** it installs the client. The client asks Malcolm for work, downloads the release, checks it and installs it.
 
-Malcolm never connects to a Hedgehog. It's always the other way around: about once a minute, the Hedgehog asks Malcolm if there's work.
+## The Hedgehog always contacts Malcolm
+
+Malcolm never opens a connection to a Hedgehog. About once a minute, the Hedgehog asks Malcolm whether there is work to do.
 
 ```mermaid
 flowchart LR
-  A["Hedgehog on LAN<br/>any time, no limits"] -- "asks, port 8448" --> M["Malcolm<br/>releases, rules, approvals"]
-  B["Hedgehog on 4G/5G<br/>at night, monthly data limit"] -- "asks, port 8448" --> M
-  C["Hedgehog on satellite<br/>short window, low speed"] -- "asks, port 8448" --> M
+  A["Hedgehog on LAN<br/>any time, no limits"] -- "polls, port 8448" --> M["Malcolm<br/>releases, rules, approvals"]
+  B["Hedgehog on 4G/5G<br/>at night, monthly data limit"] -- "polls, port 8448" --> M
+  C["Hedgehog on satellite<br/>short window, low speed"] -- "polls, port 8448" --> M
 ```
 
-I chose this because sensors are often behind a router or a mobile connection that you can't reach from outside. This way you don't have to open anything on the Hedgehog's side. Only Malcolm listens, on TCP port 8448, and both sides have to show their certificate.
+Sensors are often behind a router or a mobile connection that cannot be reached from outside. Because the Hedgehog starts every connection, no port has to be opened on its side. Only Malcolm listens, on TCP port 8448, and both sides identify themselves with a certificate.
 
-If a Hedgehog isn't allowed to download at that moment, Malcolm tells it to wait and when to try again. That's not an error, just waiting.
+When a Hedgehog is not allowed to download at that moment, Malcolm tells it to wait and when to try again. This is normal behaviour and not an error.
 
-## What an update looks like
+## The steps of an update
 
-1. **Join.** You do this once per Hedgehog. You compare an eight-digit number on both screens, so you know you have the right one.
+1. **Join.** Each Hedgehog is registered once. An eight-digit number is compared on both sides to confirm that it is the right system.
 2. **Prepare.** Malcolm collects the images, checks them and signs the release.
-3. **Approve the download.** For one Hedgehog, or for several at once.
-4. **Download.** In blocks of 4 MiB, within the times and limits you set.
-5. **Check.** The Hedgehog checks the SHA-256 of the whole file and tells Malcolm it's fine.
-6. **Approve the installation.** Malcolm signs a job for exactly that Hedgehog and that version.
-7. **Install.** Within the install window. Afterwards you see if it worked, and if not, why.
+3. **Approve the download.** This is done for one Hedgehog or for several at once.
+4. **Download.** The release is transferred in blocks of 4 MiB, within the configured times and limits.
+5. **Check.** The Hedgehog checks the SHA-256 of the complete file and reports the result to Malcolm.
+6. **Approve the installation.** Malcolm signs a job for that specific Hedgehog and version.
+7. **Install.** The installation starts within the install window. Afterwards the web page shows the result, including the reason if it failed.
 
-I kept downloading and installing apart on purpose. A download does no harm and you can throw it away. An installation touches a running sensor. If you don't need that separation, use **Download & install**. That's one approval for both, and the check and the install window still apply.
+Downloading and installing are separate steps. A download has no effect on the running sensor and can be discarded, while an installation does affect it. When this separation is not needed, **Download & install** combines both in one approval. The check and the install window still apply.
 
-## No internet at all
+## Updating without internet
 
-For this you make a folder on Malcolm with the version number, for example `/home/malcolm/offline/26.10.0/`, and put the release files in it. Which files you need is quite precise, so I added a script that collects them for you on a computer that does have internet:
+For a site without internet, the release files are placed in a folder on Malcolm that is named after the version, for example `/home/malcolm/offline/26.10.0/`. A script collects the required files on a computer that does have internet:
 
 ```bash
 git clone https://github.com/MidnightShadow66/malcolm-updater.git
@@ -58,69 +61,65 @@ cd malcolm-updater/updater
 python3 scripts/offline-download.py ./26.10.0 --release 26.10.0 --baseline 26.09.0
 ```
 
-`--release` is where you want to go, and `--baseline` is what runs now. Don't forget that last one, the update can't be prepared without it. Copy the folder to Malcolm, choose **Local directory** as the source in the web page, and the rest is the same as with internet. The Hedgehogs get everything from Malcolm.
+`--release` is the version to install and `--baseline` is the version that runs now. Both are needed to prepare the update. After the folder has been copied to Malcolm, select **Local directory** as the source on the web page. The remaining steps are the same as with internet. The Hedgehogs receive everything from Malcolm.
 
-The full list of files and all the options are in the [installation guide](../INSTALL.md#92-prepare-an-update-without-internet).
+The complete list of files and options is in the [installation guide](../INSTALL.md#92-prepare-an-update-without-internet).
 
-## Your own rules for each Hedgehog
+## Rules for each Hedgehog
 
-This is the part I find most useful. Every site is different, so every Hedgehog can have its own rules. You can use a profile for a group of similar sensors, or set something special for just one. You change it in the web page and don't have to touch the Hedgehog.
+Every Hedgehog can have its own rules, because every site is different. A profile can be shared by a group of similar sensors, and a single Hedgehog can have its own settings. Changes are made on the web page and require no access to the Hedgehog itself.
 
-You can set:
+The following can be set:
 
-- **when it may download**, by day and time, also past midnight;
-- **when it may install**, separate from the download times, so it fits your maintenance window;
-- **how fast**, in kbit/s or as a percentage of the line;
-- **how much data**, per window, per day and per month, with your own start day for the month;
-- whether it should **give way to other traffic** on the line.
+- **download times**, by day and hour, also past midnight;
+- **install times**, separate from the download times, to match a maintenance window;
+- **speed**, in kbit/s or as a percentage of the connection;
+- **data limits**, per window, per day and per month, with a configurable start day of the month;
+- **priority**, so that the transfer gives way to other traffic on the connection.
 
-There are three profiles to start with. *Always* is the default and fits a normal LAN: any time, no limits. *4G/5G* and *Satellite* only have a line speed filled in, 150 and 100 Mbit/s. You add the times and limits yourself, because I can't know your contract. You can also make your own profiles, for fibre, DSL or a radio link for example.
+Three profiles are included. *Always* is the default and suits a normal LAN: any time and no limits. *4G/5G* and *Satellite* contain only a connection speed, 150 and 100 Mbit/s. The times and limits depend on the site and the contract, and are added by the administrator. Additional profiles can be created, for example for fibre, DSL or a radio link.
 
-To give you an idea (these are examples, not defaults):
+The table below shows examples. These values are not defaults.
 
 | Situation | Download | Data limit | Install |
 | --- | --- | --- | --- |
 | Sensor on the LAN | Any time | None | Any time |
-| Remote site on 4G | 22:00–06:00, at 20% of the line | 10 GB per month | Sunday 02:00–05:00 |
+| Remote site on 4G | 22:00–06:00, at 20% of the connection | 10 GB per month | Sunday 02:00–05:00 |
 | Ship on satellite | 01:00–04:00, at 2 Mbit/s | 500 MB per night, 5 GB per month | In the agreed maintenance window |
 
-If a download doesn't fit in one night, it continues the next. So the ship can take several nights to collect the release, and install it later when that suits.
+A download that does not fit in one window continues in the next. A ship can therefore collect a release over several nights and install it later, when maintenance is allowed.
 
-All times are in Malcolm's time zone. Malcolm also keeps an eye on its own line: by default it uses half of the port speed, with at most 32 downloads at the same time.
+All times use Malcolm's time zone. Malcolm also limits its own connection: by default it uses half of the port speed, with at most 32 downloads at the same time.
 
 ## When a Hedgehog is offline
 
-In the field things go wrong, so I didn't want one missing Hedgehog to stop the rest. They don't have to be online at the same time, and not at the moment you approve something either.
+One unreachable Hedgehog does not hold up the others. The Hedgehogs do not have to be online at the same time, or at the moment of approval.
 
-| What happens | What the updater does |
+| Event | Behaviour |
 | --- | --- |
-| The connection drops during a download | It continues from the last block that was checked. |
-| The Hedgehog reboots or loses power during a download | It starts by itself and continues from the last checked block. |
-| The Hedgehog is offline for a long time | Your approval waits on Malcolm, a week by default and up to a year if you want. After that you approve it again. |
-| Malcolm can't be reached | The Hedgehog keeps trying, at most five minutes apart. |
-| The Hedgehog reboots during an installation | It doesn't just carry on. You check the Hedgehog first and then decide. |
+| The connection drops during a download | The download continues from the last checked block. |
+| The Hedgehog reboots or loses power during a download | The updater starts automatically and continues from the last checked block. |
+| The Hedgehog is offline for a long time | The approval remains available on Malcolm, by default for one week and at most for one year. After that a new approval is needed. |
+| Malcolm cannot be reached | The Hedgehog keeps trying, with at most five minutes between attempts. |
+| The Hedgehog reboots during an installation | The installation is not resumed automatically. The administrator checks the Hedgehog and decides how to continue. |
 
-## What's inside
+## Technology and security
 
-Most of it is Python. The part that downloads on the Hedgehog is written in Rust. It runs unattended on every sensor and handles data from the network, so I wanted something safe there.
+Most of the updater is written in Python. The download client on the Hedgehog is written in Rust, a memory-safe language, because it runs unattended on every sensor and processes data from the network.
 
-Only a small helper runs as root, with a fixed list of things it may do, such as firewall rules and time settings. The rest runs as the normal installation user.
-
-About security, in short:
+Only a small helper runs as root. It has a fixed list of permitted actions, such as firewall rules and time settings. All other parts run as the normal installation user.
 
 - Releases and installation jobs are signed. A Hedgehog does nothing without a valid signature.
-- The updater has its own certificates, separate from the ones Malcolm uses for log forwarding.
-- Port 8448 is closed, and only opens for the address of a Hedgehog that has joined.
-- What you approve is kept in a log.
+- The updater uses its own certificates, separate from the certificates Malcolm uses for log forwarding.
+- Port 8448 is closed by default and opens only for the address of a Hedgehog that has joined, or temporarily for a network that is allowed to join.
+- Approvals are recorded in a log.
 
-## What it can't do yet
+## Current limitations
 
-I'd rather tell you now than have you find out later:
+- **Certificates:** they are valid for one year and are not renewed automatically yet. After that, a Hedgehog can no longer connect. Automatic renewal is planned.
+- **Scale:** testing has been done with two Hedgehogs. The design is intended for many more, but this has not been tested yet.
+- **Satellite:** the times and limits can be set, but the updater has not been tested on a connection with a long delay. Transfers may be slower than the connection allows.
+- **Data limits:** these have not been tested on a real mobile contract yet.
+- **Changing addresses:** the firewall rule is tied to one address. A Hedgehog that gets a new public address is blocked until the rule is changed.
 
-- **Certificates last one year and don't renew themselves yet.** After that a Hedgehog can't connect any more. Automatic renewal is the next thing I want to add.
-- **I tested with two Hedgehogs.** It's meant for many more, but I haven't been able to try that yet.
-- **Satellite isn't tested.** You can set the times and limits, but I haven't tried it on a line with a long delay. It will probably be slower there than it could be.
-- **Data limits aren't tested on a real mobile contract yet.**
-- **A changing address is a problem.** The firewall rule belongs to one address, so a Hedgehog that gets a new public address is blocked until you change the rule.
-
-If you try it and something doesn't work, or you're missing something, please let me know through an issue. That helps me a lot.
+Problems and suggestions can be reported as an issue on GitHub.
